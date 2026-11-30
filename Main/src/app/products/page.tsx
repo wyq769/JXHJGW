@@ -14,7 +14,10 @@ export const metadata: Metadata = {
 export default function ProductsPage() {
   return (
     <>
-      <Breadcrumb items={[{ label: "产品中心" }]} />
+      <Breadcrumb
+        items={[{ label: "产品中心" }]}
+        action={{ href: "/products/specs/", label: "按规格浏览 →" }}
+      />
 
       <section className="relative overflow-hidden bg-brand-dark">
         <div className="absolute inset-0 hero-mask" />

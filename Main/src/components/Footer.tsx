@@ -13,6 +13,11 @@ export default function Footer() {
           <p className="mt-5 max-w-xs text-[13px] leading-[1.9]">
             专注塑料管道制造，覆盖给水、排水排污、检查井配套、电力通讯与燃气五大系列，为市政与建筑项目提供可查规格的管材配置。
           </p>
+            <li>
+              <Link href="/products/specs/" className="hover:text-white">
+                按规格浏览（总表）
+              </Link>
+            </li>
           <div className="mt-6 flex items-center gap-4">
             <div className="flex h-[92px] w-[92px] items-center justify-center rounded-xs border border-dashed border-white/25 p-2 text-center text-[10px] leading-tight text-white/50">
               微信二维码
