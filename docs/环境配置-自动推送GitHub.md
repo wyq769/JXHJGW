@@ -93,3 +93,12 @@ git update-ref refs/remotes/origin/main <sha>
 - 路径含 `[slug]` 时 `Set-Content` 会当通配符，必须用 `-LiteralPath`。
 - 单条命令别超过约 1.2KB，here-string 过长会静默失败。
 - `ssh-keyscan github.com` 在沙箱内返回 0 行，`known_hosts` 靠首次 `ssh -T` 生成。
+
+## 附：API 推送的 sha 与本地可能不一致
+
+`_tools/publish.cjs` 通过 GitHub REST API 建 commit，返回的 commit sha 与本地 `git commit` 的 sha **通常不同**（对象头部的作者/时区细节由服务端规范化），但两者的 **tree sha 相同**，仓库内容完全一致。
+
+处理方式：
+- 每次推送后，把远端 sha 记到 `_deploy/published.txt`（本文件不入库）；
+- 判断内容是否同步，比较 `git rev-parse HEAD^{tree}` 与 GitHub 上该 commit 的 tree sha，而不是比 commit sha；
+- 若想本地 log 与远端对齐，可 `git update-ref refs/heads/main <旧本地commit>` 后继续，函数上不影响下一次推送（publish.cjs 始终以 API 上的远端 head 为基准做 diff）。
