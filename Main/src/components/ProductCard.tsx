@@ -16,17 +16,19 @@ export default function ProductCard({ p }: { p: Product }) {
       </div>
       <h3 className="mt-4 text-[16px] font-semibold text-ink transition-colors group-hover:text-brand">{p.name}</h3>
       <p className="mt-2 line-clamp-2 text-[13px] leading-[1.8] text-ink-2">{p.summary}</p>
-      <dl className="mt-4 grid grid-cols-2 gap-y-2 border-t border-line pt-3 text-[12px]">
-        <div className="flex items-center gap-1.5">
-          <dt className="text-ink-3">口径</dt>
-          <dd className="num text-ink">
-            DN{p.dnRange[0]}–{p.dnRange[1]}
-          </dd>
+      <dl className="mt-4 space-y-1.5 border-t border-line pt-3 text-[12px]">
+        <div className="flex items-baseline justify-between gap-3">
+          <dt className="shrink-0 text-ink-3">{p.dnLabel ? "规格" : "口径"}</dt>
+          <dd className="num line-clamp-1 text-right text-ink" title={p.dnLabel}>{p.dnLabel ?? `DN${p.dnRange[0]}–${p.dnRange[1]}`}</dd>
         </div>
-        <div className="flex items-center gap-1.5">
-          <dt className="text-ink-3">{p.stiffness ? "环刚度" : "压力"}</dt>
-          <dd className="num text-ink">
-            {(p.stiffness ?? p.pressure ?? []).slice(0, 2).join(" / ")}
+        <div className="flex items-baseline justify-between gap-3">
+          <dt className="shrink-0 text-ink-3">{p.stiffness ? "环刚度" : p.pressure ? "压力" : "连接"}</dt>
+          <dd className="num text-right text-ink">
+            {p.stiffness
+              ? p.stiffness.slice(0, 2).join(" / ")
+              : p.pressure
+                ? p.pressure.slice(0, 2).join(" / ")
+                : p.connection[0]}
           </dd>
         </div>
       </dl>

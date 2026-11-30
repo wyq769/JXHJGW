@@ -46,4 +46,10 @@ export const materialColor: Record<string, string> = {
   PPR: "#2E9E6B",
   PP: "#5B7DB1",
   "复合材料": "#6B7B8C",
+  "PP / HDPE": "#6B7B8C",
+  "SMC 复合材料": "#8A939C",
+  "钢丝 + PE100": "#3F6FB5",
+  "钢带 + PE": "#3F6FB5",
+  "PP-HM": "#2E9E6B",
+
 };

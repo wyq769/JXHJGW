@@ -21,3 +21,5 @@ Thumbs.db
 
 # 本机部署用 SSH 私钥（不得入库）
 _keys/
+
+Main/_*.cjs

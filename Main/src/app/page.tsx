@@ -12,15 +12,16 @@ import { cases } from "@/content/cases";
 import { news } from "@/content/news";
 import { materialColor, site } from "@/content/site";
 
-const dnMax = Math.max(...products.map((p) => p.dnRange[1]));
-const dnMin = Math.min(...products.map((p) => p.dnRange[0]));
+const CN_NUM = ["零","一","二","三","四","五","六","七","八"];
+  const dnMax = Math.max(...products.map((p) => p.dnRange[1]));
+const dnMin = Math.min(...products.filter((p) => p.dnRange[0] >= 16).map((p) => p.dnRange[0]));
 const standardList = Array.from(new Set(products.map((p) => p.standard)));
 const hot = ["pe-water-pipe", "hdpe-double-wall-corrugated", "mpp-power-pipe", "pe-gas-pipe"]
   .map((s) => products.find((p) => p.slug === s)!)
   .filter(Boolean);
 
 const stats = [
-  { k: `${categories.length}`, u: "大产品系列", d: "给水 / 排水 / 电力 / 燃气 / 灌溉 / 海绵" },
+  { k: `${categories.length}`, u: "大产品系列", d: "给水 / 排水 / 检查井 / 电力通讯 / 燃气" },
   { k: `${products.length}`, u: "款主力产品", d: "每款都带规格矩阵" },
   { k: `DN${dnMin}–${dnMax}`, u: "口径覆盖", d: "盘管、直管、结构壁管" },
   { k: `${standardList.length}`, u: "项执行标准", d: "GB/T、CJ/T、DL/T、YD/T" },
@@ -69,7 +70,7 @@ export default function Home() {
               </span>
             </h1>
             <p className="mt-6 max-w-xl text-[15px] leading-[1.95] text-white/70">
-              给水 · 排水 · 电力通讯 · 燃气 · 农业灌溉 · 海绵城市六大系列，口径覆盖 <span className="whitespace-nowrap">DN{dnMin}–DN{dnMax}</span>。
+              给水 · 排水排污 · 检查井配套 · 电力通讯 · 燃气五大系列，口径覆盖 <span className="whitespace-nowrap">DN{dnMin}–DN{dnMax}</span>。
               每一款产品都按「口径 / 壁厚 / 材质」给出可核对的规格数据，让选型与报价不再靠口头描述。
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -150,7 +151,7 @@ export default function Home() {
             <p className="mt-5 text-[14px] leading-[1.95] text-ink-2">
               江西惠洁管业科技有限公司成立于 2023 年，位于江西省九江市永修县云山经济开发区，
               主营塑料管道及配套制品的制造与销售，服务市政给排水、建筑给排水、电力通讯、燃气、
-              农业灌溉与海绵城市六类工程。
+              电力通讯与燃气工程。
             </p>
             <div className="mt-8 space-y-5">
               {intro.map((it, i) => (
@@ -175,7 +176,7 @@ export default function Home() {
         <div className="container-x">
           <SectionHeading
             eyebrow="产品中心"
-            title="六大系列，覆盖市政与建筑的管线需求"
+            title={`${CN_NUM[categories.length]}大系列，覆盖市政与建筑的管线需求`}
             desc="按用途进入对应系列，可查看每个规格的口径、壁厚与压力/环刚度等级。"
             moreHref="/products/"
             moreLabel="全部产品与规格"
@@ -197,8 +198,7 @@ export default function Home() {
                     <p className="text-[11px] uppercase tracking-[0.14em] text-ink-3">{c.en}</p>
                     <p className="mt-2 line-clamp-2 text-[12px] leading-[1.75] text-ink-2">{c.desc}</p>
                     <p className="stat-k mt-2 text-[12px] text-ink-3">
-                      {list.length} 款产品 · DN{Math.min(...list.map((p) => p.dnRange[0]))}–
-                      {Math.max(...list.map((p) => p.dnRange[1]))}
+                      {list.length} 款产品 · {c.slug === "inspection" ? "井筒 / 井盖 / 水表箱" : `DN${Math.min(...list.filter((p) => p.dnRange[0] >= 16).map((p) => p.dnRange[0]))}–${Math.max(...list.map((p) => p.dnRange[1]))}`}
                     </p>
                   </div>
                 </Link>
@@ -209,7 +209,7 @@ export default function Home() {
           <div className="mt-12 flex items-end justify-between">
             <p className="text-[13px] tracking-[0.18em] text-ink-3">HOT PRODUCTS · 常用规格</p>
             <Link href="/products/" className="text-[13px] text-brand hover:underline">
-              查看全部 16 款 →
+              查看全部 {products.length} 款 →
             </Link>
           </div>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

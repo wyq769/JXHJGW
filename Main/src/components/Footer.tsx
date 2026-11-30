@@ -11,7 +11,7 @@ export default function Footer() {
         <div className="md:col-span-4">
           <Logo variant="light" />
           <p className="mt-5 max-w-xs text-[13px] leading-[1.9]">
-            专注塑料管道制造，覆盖给水、排水、电力通讯、燃气、农业灌溉与海绵城市配套，为市政与建筑项目提供全口径、全材质的管材配置。
+            专注塑料管道制造，覆盖给水、排水排污、检查井配套、电力通讯与燃气五大系列，为市政与建筑项目提供可查规格的管材配置。
           </p>
           <div className="mt-6 flex items-center gap-4">
             <div className="flex h-[92px] w-[92px] items-center justify-center rounded-xs border border-dashed border-white/25 p-2 text-center text-[10px] leading-tight text-white/50">

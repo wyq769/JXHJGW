@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = getProduct(slug);
   if (!p) return { title: "产品未找到" };
   return {
-    title: `${p.name} 规格参数 · DN${p.dnRange[0]}–${p.dnRange[1]}`,
-    description: `${p.name}，执行 ${p.standard}，口径 DN${p.dnRange[0]}–${p.dnRange[1]}，${(p.stiffness ?? p.pressure ?? []).join(" / ")}。提供口径壁厚规格表、连接方式与询价。`,
+    title: `${p.name} 规格参数 · ${p.dnLabel ?? `DN${p.dnRange[0]}–${p.dnRange[1]}`}`,
+    description: `${p.name}，执行 ${p.standard}，规格 ${p.dnLabel ?? `DN${p.dnRange[0]}–${p.dnRange[1]}`}，${(p.stiffness ?? p.pressure ?? []).join(" / ")}。提供规格参数表、连接方式与询价。`,
   };
 }
 
@@ -34,39 +34,12 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
   const related = products.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 4);
   const relatedSolutions = solutions.filter((s) => s.products.includes(p.slug));
 
-  const dnOptions = Array.from(new Set(p.spec.rows.map((r) => `DN${r[0]}`)));
+  const dnOptions = Array.from(new Set(p.spec.rows.map((r) => (String(r[0]).startsWith("Φ") ? String(r[0]) : `DN${r[0]}`))));
   const pnList = p.stiffness ?? p.pressure ?? [];
   const levelLabel = p.stiffness ? "环刚度等级" : "压力等级";
 
-  // 只有"口径 × 压力/环刚度"矩阵的产品才画剖面图（水表箱、雨水模块、检查井等结构件不适用）。
-  const isPipeSection = Boolean(p.pressure || p.stiffness);
-  // 示例规格取有代表性的一档：优先常用压力/环刚度等级，再取口径中位数，避免落到边界规格。
-  const preferLevel = p.stiffness ? "SN8" : "PN1.0";
-  const preferred = p.spec.rows.filter((r) => String(r[3]) === preferLevel);
-  const pool = isPipeSection && preferred.length ? preferred : p.spec.rows;
-  const midRow = pool[Math.floor(pool.length / 2)] ?? p.spec.rows[0];
-
-  let sampleDn = Number(p.spec.rows[0]?.[0]) || p.dnRange[0];
-  let sampleEn = Math.round(sampleDn / 17);
-  let sampleSdr = "—";
-  let samplePm = "—";
-  if (isPipeSection && midRow) {
-    if (p.stiffness) {
-      // 结构壁管：列为「DN/ID、内径、外径、环刚度、重量」，壁厚按（外径−内径）/2 示意
-      const id = Number(midRow[1]);
-      const od = Number(midRow[2]);
-      sampleDn = od;
-      sampleEn = Math.round(((od - id) / 2) * 10) / 10;
-      sampleSdr = "结构壁";
-      samplePm = String(midRow[3]);
-    } else {
-      // 压力管：列为「公称外径、壁厚、尺寸比、压力等级、米重」
-      sampleDn = Number(midRow[0]);
-      sampleEn = Number(midRow[1]);
-      sampleSdr = String(midRow[2]);
-      samplePm = String(midRow[3]);
-    }
-  }
+  // 剖面示意：产品自带 section 数据时画管材剖面，结构件/配套件用图标占位。
+  const sec = p.section;
 
   return (
     <>
@@ -86,7 +59,7 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
 
             <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-6 sm:grid-cols-3">
               {[
-                { k: "口径范围", v: `DN${p.dnRange[0]}–${p.dnRange[1]}` },
+                { k: "规格范围", v: p.dnLabel ?? `DN${p.dnRange[0]}–${p.dnRange[1]}` },
                 // 只有压力管/结构壁管才有等级项，避免结构件出现空的"压力等级"
                 ...(pnList.length ? [{ k: levelLabel, v: pnList.join(" / ") }] : []),
                 { k: "连接方式", v: p.connection.join(" / ") },
@@ -113,23 +86,23 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
 
           <div className="md:col-span-5">
             <div className="rounded-xs border border-line bg-soft p-4">
-              {isPipeSection ? (
-                <PipeSection dn={sampleDn} en={sampleEn} sdr={sampleSdr} pn={samplePm} className="w-full" />
+              {sec ? (
+                <PipeSection dn={sec.dn} en={sec.en} sdr={sec.sdr} pn={sec.pn} className="w-full" />
               ) : (
                 <div className="flex min-h-[300px] flex-col items-center justify-center gap-3 px-6 text-center">
                   <PipeRing color="#12507F" size={96} />
                   <p className="text-[13px] leading-[1.9] text-ink-2">
-                    {p.name}属于结构件/配套件，规格以
+                    具体规格与配置以
                     <a href="#spec" className="mx-1 text-brand hover:underline">
                       规格参数表
                     </a>
-                    为准。
+                    为准，选型可致电销售工程师。
                   </p>
                 </div>
               )}
               <div className="flex items-center justify-between border-t border-line px-2 pt-3 text-[11px] text-ink-3">
                 <span>
-                  {isPipeSection ? `示例规格：DN${sampleDn} · ${sampleSdr} · ${samplePm}` : `共 ${p.spec.rows.length} 种常规规格`}
+                  {sec ? `示例规格：DN${sec.dn} · ${sec.sdr} · ${sec.pn}` : `共 ${p.spec.rows.length} 种常规规格`}
                 </span>
                 <a href="#spec" className="text-brand hover:underline">
                   全部规格 →
@@ -209,7 +182,7 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
               <p className="eyebrow">SPECIFICATIONS</p>
               <h2 className="h2 mt-2 text-ink">规格参数表</h2>
               <p className="mt-2 text-[13px] text-ink-2">
-                共 {p.spec.rows.length} 个规格组合，执行标准 {p.standard}；理论米重按密度估算，仅供报价参考。
+                共 {p.spec.rows.length} 个规格组合，执行标准 {p.standard}；{p.spec.columns.some((c) => c.includes("米重")) ? "理论米重按密度估算，仅供选型参考。" : "规格与配置以订货确认为准。"}
               </p>
             </div>
             <p className="text-[12px] text-ink-3">支持按口径区间筛选 / 导出 CSV</p>

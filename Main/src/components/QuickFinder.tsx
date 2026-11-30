@@ -33,7 +33,7 @@ export default function QuickFinder() {
                   cat === c.slug ? "border-brand bg-brand text-white" : "border-line text-ink-2 hover:border-brand hover:text-brand"
                 }`}
               >
-                {c.name.replace("系列", "").replace("配套", "")}
+                {c.name.replace("系列", "").replace("检查井与配套", "检查井")}
               </button>
             ))}
           </div>

@@ -6,9 +6,9 @@ import { categories, products } from "@/content/products";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "产品中心 · 给水/排水/电力通讯/燃气/灌溉/海绵城市管材",
+  title: "产品中心 · 给水/排水排污/检查井配套/电力通讯/燃气管材",
   description:
-    "江西惠洁管业产品中心：PE给水管、PVC-U给水管、PP-R给水管、HDPE双壁波纹管、钢带增强螺旋波纹管、塑料检查井、MPP/CPVC电力护套管、通信管、PE燃气管、灌溉管与海绵城市配套，提供完整口径壁厚规格表。",
+    "江西惠洁管业产品中心：PE100给水管材管件、钢丝网骨架复合管、HDPE/PP-HM双壁波纹管、缠绕结构壁B型管、塑料检查井与配套、MPP/CPVC电力护套管、七孔梅花管、PE燃气管，提供口径/壁厚/压力等级规格表。",
 };
 
 export default function ProductsPage() {
@@ -23,8 +23,8 @@ export default function ProductsPage() {
           <p className="eyebrow eyebrow-light">PRODUCTS</p>
           <h1 className="h1 mt-3 text-white">产品中心</h1>
           <p className="lead mt-5 max-w-3xl text-white/70">
-            六大系列 {products.length} 款主力产品，口径覆盖 DN
-            {Math.min(...products.map((p) => p.dnRange[0]))}–{Math.max(...products.map((p) => p.dnRange[1]))}。
+            {categories.length} 大系列 {products.length} 款主力产品，口径覆盖 DN
+            {Math.min(...products.filter((p) => p.dnRange[0] >= 16).map((p) => p.dnRange[0]))}–{Math.max(...products.map((p) => p.dnRange[1]))}。
             每款产品提供口径、壁厚、尺寸比、压力等级（或环刚度）与理论米重的完整规格表，支持按口径区间筛选并导出 CSV。
           </p>
           <div className="mt-6 flex flex-wrap gap-2">

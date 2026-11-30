@@ -151,7 +151,7 @@ export const cases: CaseItem[] = [
       { name: "增强缠绕管（国标）", spec: "DN400 SN8 / DN300 SN8", qty: "2,000 m" },
       { name: "增强缠绕管（企标）", spec: "DN400 SN8 / DN300 SN8", qty: "2,000 m" },
     ],
-    products: ["mpp-power-pipe", "steel-reinforced-spiral"],
+    products: ["mpp-power-pipe", "hdpe-wound-structure-b"],
     solution: "municipal-water",
     summary: "项目为九江市湖口县城区污水管网建设 EPC 项目，我方供应 MPP 电力电缆护套管（DN70–DN160）与增强缠绕结构壁管（DN300、DN400，环刚度 SN8）。电力管用于道路开挖后的电缆排管与过路穿越，缠绕管用于污水支管与接户段。",
     supply: [
@@ -180,7 +180,7 @@ export const cases: CaseItem[] = [
       { name: "管枕", spec: "210 mm / 110 mm", qty: "58,401 个" },
       { name: "JDG/KBG 管、镀锌钢管等配套管材", spec: "DN20–DN120", qty: "约 20.4 万米" },
     ],
-    products: ["mpp-power-pipe", "pvc-u-telecom-pipe"],
+    products: ["mpp-power-pipe", "seven-hole-pipe"],
     solution: "power-telecom",
     summary: "项目位于西藏山南市错那市麻麻门巴民族乡，由施工单位集中采购。我方供应 BWFRP 电力与通讯电缆保护套管及管枕、JDG/KBG 管、镀锌钢管等配套管材，用于乡镇市政道路下的电力与通信管网敷设。",
     supply: [
