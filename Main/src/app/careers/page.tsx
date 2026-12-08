@@ -5,49 +5,52 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "加入我们 · 招聘岗位",
-  description: `${site.name}招聘：销售工程师、挤出机操作工、质检员、技术助理。工作地点：江西省九江市永修县。`,
+  description: `${site.name}招聘：销售、业务员、挤出机操作工、水电工。工作地点：江西省九江市永修县。薪资面议。`,
 };
 
 const jobs = [
   {
-    t: "销售工程师（工程管道）",
-    n: "2 人",
+    t: "销售",
     place: "九江 / 南昌",
+    salary: "面议",
     req: [
-      "大专及以上学历，给排水、市政工程、材料或营销相关专业优先",
-      "1 年以上管材、建材或市政工程渠道销售经验",
-      "能读懂管材规格表，理解 SDR 与压力等级的关系",
+      "负责市政给排水、电力排管、燃气等工程渠道的客户开发与维护",
+      "有管材、建材或市政工程渠道销售经验者优先，能看懂管材规格表",
       "能适应短期出差，持有 C1 驾照优先",
+      "薪资结构：底薪 + 提成，具体面议",
+    ],
+  },
+  {
+    t: "业务员",
+    place: "九江及周边县市",
+    salary: "面议",
+    req: [
+      "跑市场、跟订单、跟进回款，维护区域内经销商与施工队关系",
+      "沟通表达清楚，能吃苦、能出差，接受从零开始学产品",
+      "应届毕业生可培养，有师傅带",
+      "薪资结构：底薪 + 提成，具体面议",
     ],
   },
   {
     t: "挤出机操作工",
-    n: "3 人",
-    place: "九江永修",
+    place: "九江永修（厂区）",
+    salary: "面议",
     req: [
-      "熟悉 PE 或 PVC-U 管材挤出生产线操作与换模",
+      "负责 PE / PVC-U 管材挤出线操作、开机换模与日常点检",
       "能判断壁厚不均、外径超差、表面缺陷等常见异常",
-      "接受倒班，有管材厂经验者优先",
+      "接受倒班，有管材厂经验者优先，无经验可培训",
+      "薪资面议，按班次与技能等级确定",
     ],
   },
   {
-    t: "质检员",
-    n: "1 人",
-    place: "九江永修",
+    t: "水电工",
+    place: "九江永修（厂区）",
+    salary: "面议",
     req: [
-      "熟悉管材常规检验项目：壁厚测量、环刚度、落锤冲击、静液压",
-      "能按标准整理出厂检验记录与报告",
-      "工作细致，能坚持按批次留样",
-    ],
-  },
-  {
-    t: "技术助理",
-    n: "1 人",
-    place: "九江永修",
-    req: [
-      "协助整理产品规格表、标准条文与技术资料",
-      "熟练使用 Excel，会做参数表与图表",
-      "应届生可，给排水或材料专业优先",
+      "负责厂区配电、照明、水泵与冷却水路的日常维护和故障处理",
+      "熟悉车间设备电气控制，持电工证者优先",
+      "能处理空压机、循环水泵、行车等辅助设备的常见问题",
+      "薪资面议，具体按经验与证书情况确定",
     ],
   },
 ];
@@ -73,14 +76,14 @@ export default function CareersPage() {
         <div className="container-x grid gap-10 md:grid-cols-12">
           <div className="md:col-span-8">
             <p className="eyebrow">在招岗位</p>
-            <h2 className="h2 mt-2 text-ink">当前开放 {jobs.length} 个岗位</h2>
+            <h2 className="h2 mt-2 text-ink">当前开放 {jobs.length} 个岗位 · 薪资面议</h2>
             <div className="mt-6 divide-y divide-line rounded-xs border border-line">
               {jobs.map((j) => (
                 <div key={j.t} className="p-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
                     <h3 className="text-[16px] font-semibold text-ink">{j.t}</h3>
                     <p className="text-[12.5px] text-ink-3">
-                      招聘 {j.n} · {j.place}
+                      {j.place} · 薪资 <span className="text-ink">{j.salary}</span>
                     </p>
                   </div>
                   <ul className="mt-3 space-y-1.5">
@@ -99,6 +102,9 @@ export default function CareersPage() {
           <aside className="md:col-span-4">
             <div className="rounded-xs border border-line bg-soft p-6">
               <h3 className="text-[15px] font-semibold text-ink">薪酬与福利</h3>
+              <p className="mt-2 text-[12.5px] leading-[1.9] text-ink-2">
+                所有岗位薪资<span className="font-semibold text-ink">面议</span>，按经验、证书与班次确定；以下福利为常规项。
+              </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {perks.map((p) => (
                   <span key={p} className="tag">

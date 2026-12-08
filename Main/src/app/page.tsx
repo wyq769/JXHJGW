@@ -53,7 +53,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-brand-dark">
+      <section className="relative overflow-hidden bg-brand-dark pb-44 md:pb-48">
         <div className="absolute inset-0 hero-mask" />
         <div className="absolute inset-0 hero-grid opacity-50" />
         <div className="absolute -left-44 top-0 h-[460px] w-[460px] rounded-full bg-[#1E6FA8]/25 blur-[130px]" />
@@ -101,7 +101,7 @@ export default function Home() {
         </div>
 
         {/* Hero 数据带 */}
-        <div className="container-x relative mt-10 md:mt-12">
+        <div className="container-x relative z-10 mt-10 md:mt-12">
           <dl className="grid grid-cols-2 gap-y-7 border-t border-white/10 py-7 md:grid-cols-4">
             {stats.map((s) => (
               <div key={s.u} className="md:pr-6">
@@ -112,10 +112,15 @@ export default function Home() {
             ))}
           </dl>
         </div>
+        {/* 深蓝到浅色的过渡幕：只压在底部留白区，避免出现"一刀切"的接缝 */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-b from-transparent via-[#0B3557]/35 to-white md:h-64"
+        />
       </section>
 
       {/* 快速选型 */}
-      <section className="container-x -mt-8 md:-mt-10">
+      <section className="container-x relative z-20 -mt-14 md:-mt-16">
         <QuickFinder />
       </section>
 
