@@ -8,8 +8,9 @@ export default function ProductCard({ p }: { p: Product }) {
   return (
     <Link
       href={`/products/${p.slug}/`}
-      className="card card-hover group flex flex-col p-5"
+      className="card card-hover group relative flex flex-col overflow-hidden p-5"
     >
+      <span aria-hidden className="absolute inset-x-0 top-0 h-[3px]" style={{ background: color }} />
       <div className="flex items-start justify-between">
         <PipeRing color={color} />
         <span className="tag !bg-brand-tint !text-brand">{p.material}</span>

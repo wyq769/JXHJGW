@@ -190,3 +190,58 @@ body {
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
   height: 1px;
 }
+
+/* ---------- 视觉升级：图纸语言 / 节拍 / 进场 ---------- */
+.paper-grid {
+  background-image: linear-gradient(rgba(18, 80, 127, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 80, 127, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.hero-ruler {
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.32) 0 1px, transparent 1px 10px);
+}
+.corner-mark {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+.rule-red {
+  display: inline-block;
+  width: 30px;
+  height: 3px;
+  background: var(--brand-red);
+}.lift {
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px -28px rgba(11, 53, 87, 0.55);
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.62s ease, transform 0.62s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+.flow-arrow::after {
+  content: "\2192";
+  position: absolute;
+  right: 18px;
+  top: 22px;
+  font-size: 13px;
+  color: rgba(18, 80, 127, 0.28);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.flow-arrow:hover::after {
+  color: var(--brand);
+  transform: translateX(2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .lift, .media-img { transition: none !important; }
+}

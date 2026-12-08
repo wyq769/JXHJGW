@@ -6,6 +6,7 @@ import ProductCard from "@/components/ProductCard";
 import CaseCard from "@/components/CaseCard";
 import QuickFinder from "@/components/QuickFinder";
 import MediaFrame from "@/components/MediaFrame";
+import Reveal from "@/components/Reveal";
 import { categories, products } from "@/content/products";
 import { solutions } from "@/content/solutions";
 import { cases } from "@/content/cases";
@@ -47,6 +48,14 @@ const intro = [
   { t: "江西本地交付", d: "厂址在永修云山经济开发区，省内项目供货与技术支持响应更快。" },
 ];
 
+const flow = [
+  { t: "询价与选型", d: "给出用途、口径、压力与用量，我们回参数建议与报价。" },
+  { t: "确认排产", d: "常规口径现货直发，非常规规格确认交期后下单。" },
+  { t: "生产与在线检测", d: "在线壁厚外径监测 + 定尺记录，按批次留档。" },
+  { t: "出厂检验", d: "静液压、环刚度等项目按标准抽检，随货出报告。" },
+  { t: "发运到场", d: "直管 6/9/12m、盘管 100/200m，省内专线配送。" },
+];
+
 export default function Home() {
   const newsSorted = [...news].sort((a, b) => b.date.localeCompare(a.date));
 
@@ -56,16 +65,22 @@ export default function Home() {
       <section className="relative overflow-hidden bg-brand-dark pb-44 md:pb-48">
         <div className="absolute inset-0 hero-mask" />
         <div className="absolute inset-0 hero-grid opacity-50" />
+        {/* 图纸角标：四角细线，给深色台面一个"图纸"的身份 */}
+        <span aria-hidden className="corner-mark left-4 top-4 border-l border-t md:left-8 md:top-8" />
+        <span aria-hidden className="corner-mark right-4 top-4 border-r border-t md:right-8 md:top-8" />
+        <span aria-hidden className="corner-mark bottom-4 left-4 border-b border-l md:bottom-8 md:left-8" />
+        <span aria-hidden className="corner-mark bottom-4 right-4 border-b border-r md:bottom-8 md:right-8" />
         <div className="absolute -left-44 top-0 h-[460px] w-[460px] rounded-full bg-[#1E6FA8]/25 blur-[130px]" />
         <div className="container-x relative grid gap-12 pb-2 pt-12 md:grid-cols-12 md:items-center md:pt-16">
           <div className="md:col-span-7 anim-in">
+            <span aria-hidden className="rule-red mb-5 block" />
             <p className="flex items-center gap-3 text-[12px] tracking-[0.2em] text-white/50">
               <span className="h-px w-8 bg-white/40" />
               JIANGXI HUIJIE · 塑料管道制造
             </p>
-            <h1 className="mt-5 text-[32px] font-bold leading-[1.2] text-white md:text-[50px]">
+            <h1 className="mt-5 text-[34px] font-bold leading-[1.12] text-white md:text-[56px] md:leading-[1.06]">
               专注塑料管道制造
-              <span className="mt-2 block text-[19px] font-semibold leading-[1.5] text-[#8FC0E8] md:text-[30px]">
+              <span className="mt-2 block text-[19px] font-semibold leading-[1.5] text-[#8FC0E8] md:text-[32px]">
                 全口径 · 全材质 · 可查规格
               </span>
             </h1>
@@ -255,6 +270,50 @@ export default function Home() {
                 {e}
               </span>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 交付流程 + 检测与标准 */}
+      <section className="relative overflow-hidden border-y border-line bg-white">
+        <div className="absolute inset-0 paper-grid opacity-70" />
+        <div className="container-x relative py-16 md:py-20">
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <p className="eyebrow">交付方式</p>
+              <h2 className="h2 mt-2 text-ink">从一通电话到车进场，五步走完</h2>
+            </div>
+            <p className="max-w-sm text-[13px] leading-[1.9] text-ink-2">
+              常规口径常备库存，非常规规格按订单排产；每一步由销售工程师对接，节点进度提前告知。
+            </p>
+          </div>
+
+          <ol className="mt-10 grid gap-px overflow-hidden rounded-xs border border-line bg-line md:grid-cols-5">
+            {flow.map((f, i) => (
+              <li
+                key={f.t}
+                className={`flow-arrow relative bg-white p-6 transition-colors hover:bg-brand-tint/40 ${i === flow.length - 1 ? "md:[&::after]:hidden" : ""}`}
+              >
+                <span className="num text-[12px] font-semibold tracking-wider text-brand">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <p className="mt-3 text-[15px] font-semibold text-ink">{f.t}</p>
+                <p className="mt-2 pr-4 text-[12.5px] leading-[1.8] text-ink-2">{f.d}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-6 text-[12px] text-ink-3">
+            <span className="text-[12px] font-medium text-ink-2">检验项目</span>
+            {["静液压", "环刚度", "落锤冲击", "拉伸屈服", "氧化诱导期", "炭黑含量"].map((k) => (
+              <span key={k} className="inline-flex items-center gap-1.5">
+                <span aria-hidden className="h-1 w-1 rounded-full bg-brand/60" />
+                {k}
+              </span>
+            ))}
+            <span className="num ml-auto hidden text-[11px] tracking-wide text-ink-3 md:block">
+              GB/T 13663.2 · GB/T 19472.1 · GB/T 10002.1 · CJ/T 233 · DL/T 802.7
+            </span>
           </div>
         </div>
       </section>
