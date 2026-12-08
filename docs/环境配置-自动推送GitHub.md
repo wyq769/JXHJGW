@@ -102,3 +102,15 @@ git update-ref refs/remotes/origin/main <sha>
 - 每次推送后，把远端 sha 记到 `_deploy/published.txt`（本文件不入库）；
 - 判断内容是否同步，比较 `git rev-parse HEAD^{tree}` 与 GitHub 上该 commit 的 tree sha，而不是比 commit sha；
 - 若想本地 log 与远端对齐，可 `git update-ref refs/heads/main <旧本地commit>` 后继续，函数上不影响下一次推送（publish.cjs 始终以 API 上的远端 head 为基准做 diff）。
+
+## 坑：manifest 文件不能带 BOM（2026-12-08 实测）
+
+用 PowerShell 的 `Out-File -Encoding utf8` 生成 manifest 时，PS 5.1 会写入 UTF-8 BOM，导致首行被解析失败、被当成「本地已删除」，推送脚本于是发出 `sha: null` 把该文件从远端删掉（本次误删了根目录 `.gitignore`）。
+
+正确做法：用无 BOM 写入，例如 `[System.IO.File]::WriteAllText($path, $text, (New-Object System.Text.UTF8Encoding($false)))`，或用 `git ls-tree -r HEAD | Out-File -Encoding utf8` 后再剥掉首字节 `\uFEFF`。
+
+## 需要重写一次干净提交时
+
+`_tools/publish-force.cjs` 在原脚本基础上支持 `--base=<sha>` 与 `--force=1`：指定父提交、强制更新分支指针，可把一次错误推送合并成单个正确提交（本地 commit 的 sha 与远端仍不同，比对以 tree 为准）。
+
+示例：`node _tools/publish-force.cjs --repo=wyq769/JXHJGW --branch=main --base=<上一正确提交> --force=1 --msgfile=_deploy/msg.txt --manifest=_deploy/manifest-nobom.txt`
