@@ -2,6 +2,8 @@
 import PipeSection from "@/components/PipeSection";
 import PipeRing from "@/components/PipeRing";
 import SectionHeading from "@/components/SectionHeading";
+import BoreChart from "@/components/BoreChart";
+import WallSection from "@/components/WallSection";
 import ProductCard from "@/components/ProductCard";
 import CaseCard from "@/components/CaseCard";
 import QuickFinder from "@/components/QuickFinder";
@@ -195,6 +197,7 @@ export default function Home() {
       <section className="section border-y border-line bg-soft">
         <div className="container-x">
           <SectionHeading
+            num="01"
             eyebrow="产品中心"
             title={`${CN_NUM[categories.length]}大系列，覆盖市政与建筑的管线需求`}
             desc="按用途进入对应系列，可查看每个规格的口径、壁厚与压力/环刚度等级。"
@@ -240,10 +243,27 @@ export default function Home() {
         </div>
       </section>
 
+
+      {/* 口径谱 */}
+      <section className="section relative overflow-hidden bg-white">
+        <div className="container-x relative">
+          <span className="sec-num hidden md:block" aria-hidden="true">02</span>
+          <div className="mb-8 max-w-2xl md:mb-10">
+            <p className="eyebrow">口径覆盖</p>
+            <h2 className="h2 mt-2 text-ink">从 DN20 到 DN3000，一条谱系看懂能做多大</h2>
+            <p className="mt-3 text-[14px] leading-[1.9] text-ink-2">
+              横轴是公称口径，圆的大小按口径等比。点任意一个口径，右侧给出覆盖该口径的产品与规格入口。
+            </p>
+          </div>
+          <BoreChart />
+        </div>
+      </section>
+
       {/* 工厂与装备 */}
       <section className="section">
         <div className="container-x">
           <SectionHeading
+            num="04"
             eyebrow="工厂与装备"
             title="看得见的产线，才谈得上稳定的批次"
             desc="从挤出、定型、冷却到牵引切割与在线测厚，关键工序都有设备与记录支撑。"
@@ -271,6 +291,22 @@ export default function Home() {
               </span>
             ))}
           </div>
+        </div>
+      </section>
+
+
+      {/* 结构剖面 */}
+      <section className="section relative overflow-hidden border-y border-line bg-soft">
+        <div className="container-x relative">
+          <span className="sec-num hidden md:block" aria-hidden="true">03</span>
+          <div className="mb-8 max-w-2xl md:mb-10">
+            <p className="eyebrow">结构决定性能</p>
+            <h2 className="h2 mt-2 text-ink">双壁波纹管，差别都在管壁里</h2>
+            <p className="mt-3 text-[14px] leading-[1.9] text-ink-2">
+              三段结构各司其职：外层波纹扛外压，中空层减重省料，内层光滑降阻力。悬停可单独查看。
+            </p>
+          </div>
+          <WallSection />
         </div>
       </section>
 
@@ -323,6 +359,7 @@ export default function Home() {
         <div className="absolute inset-0 hero-grid opacity-30" />
         <div className="container-x relative section">
           <SectionHeading
+            num="05"
             eyebrow="解决方案"
             title="从工程场景出发，配一整套管"
             desc="我们按项目类型给出成套管材配置：主干、支管、检查井与配套件，避免不同标段各买各的。"
@@ -358,6 +395,7 @@ export default function Home() {
       <section className="section border-b border-line bg-soft">
         <div className="container-x">
           <SectionHeading
+            num="06"
             eyebrow="工程案例"
             title="项目现场是最好的说明书"
             desc="下列项目由本公司实际供货，项目名称、管材规格与用量取自购销/采购合同；合同编号与金额不在网站披露。"
@@ -419,7 +457,7 @@ export default function Home() {
       {/* 新闻 */}
       <section className="section border-t border-line bg-soft">
         <div className="container-x">
-          <SectionHeading eyebrow="新闻资讯" title="公司与行业动态" moreHref="/news/" moreLabel="全部资讯" />
+          <SectionHeading num="07" eyebrow="新闻资讯" title="公司与行业动态" moreHref="/news/" moreLabel="全部资讯" />
           <ul className="divide-y divide-line border-y border-line">
             {newsSorted.slice(0, 4).map((n) => (
               <li key={n.slug}>

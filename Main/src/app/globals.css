@@ -41,7 +41,7 @@ body {
     @apply text-[32px] leading-[1.2] font-bold md:text-[52px] md:leading-[1.15];
   }
   .h2 {
-    @apply text-[25px] leading-[1.3] font-bold md:text-[36px];
+    @apply text-[26px] leading-[1.25] font-bold tracking-tight md:text-[42px];
   }
   .h3 {
     @apply text-[18px] leading-[1.4] font-semibold md:text-[20px];
@@ -244,4 +244,18 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   .lift, .media-img { transition: none !important; }
+}
+
+/* 结构剖面：hover 高亮单层 */
+.wall-layer:hover .wall-hit {
+  opacity: 0.14;
+}
+/* 段落编号水印 */
+.sec-num {
+  @apply pointer-events-none absolute right-2 top-0 select-none text-[60px] font-bold leading-none md:text-[86px];
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(18, 80, 127, 0.16);
+}
+.sec-num-light {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
 }

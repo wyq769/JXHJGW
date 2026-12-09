@@ -8,6 +8,7 @@ export default function SectionHeading({
   moreHref,
   moreLabel = "查看全部",
   light = false,
+  num,
 }: {
   eyebrow?: string;
   title: string;
@@ -15,10 +16,16 @@ export default function SectionHeading({
   moreHref?: string;
   moreLabel?: string;
   light?: boolean;
+  num?: string;
 }) {
   return (
-    <Reveal className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
-      <div className="max-w-2xl">
+    <Reveal className="relative mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
+      {num && (
+        <span className={`sec-num hidden md:block ${light ? "sec-num-light" : ""}`} aria-hidden="true">
+          {num}
+        </span>
+      )}
+      <div className="relative max-w-2xl">
         {eyebrow && (
           <p className={`eyebrow ${light ? "text-white/70" : ""}`}>
             {eyebrow}
