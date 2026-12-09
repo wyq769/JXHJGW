@@ -4,10 +4,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/content/site";
+import { navEn, ui } from "@/content/site-en";
 import Logo from "./Logo";
+import LangSwitch from "./LangSwitch";
 
 export default function Header() {
   const pathname = usePathname() ?? "";
+  const isEn = pathname.startsWith("/en");
+  const items = isEn ? navEn : nav;
+  const t = ui[isEn ? "en" : "zh"];
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -22,7 +27,8 @@ export default function Header() {
     setOpen(false);
   }, [pathname]);
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const isActive = (href: string) =>
+    href === "/" || href === "/en/" ? pathname === href : pathname.startsWith(href);
 
   return (
     <header className="sticky top-0 z-50">
@@ -31,22 +37,23 @@ export default function Header() {
         <div className="container-x flex h-9 items-center justify-between text-[12px]">
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-1.5">
-              <span className="text-white/50">地址</span>
-              {site.address}
+              <span className="text-white/50">{t.address}</span>
+              {isEn ? "North Side of Junshan Rongqi Ave., Yunshan EDZ, Yongxiu, Jiujiang, Jiangxi" : site.address}
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="text-white/50">工作时间</span>
-              {site.hours}
+              <span className="text-white/50">{t.hours}</span>
+              {isEn ? "Mon–Sat 08:00–18:00 (GMT+8)" : site.hours}
             </span>
           </div>
           <div className="flex items-center gap-5">
             <a href={`tel:${site.phone}`} className="num flex items-center gap-1.5 text-white hover:text-white/80">
-              <span className="text-white/50">销售热线</span> {site.phoneDisplay}
+              <span className="text-white/50">{t.hotline}</span> {site.phoneDisplay}
             </a>
             <span className="h-3 w-px bg-white/20" />
-            <Link href="/contact/" className="hover:text-white">
-              在线询价
+            <Link href={isEn ? "/en/contact/" : "/contact/"} className="hover:text-white">
+              {t.inquiry}
             </Link>
+            <LangSwitch />
           </div>
         </div>
       </div>
@@ -54,10 +61,10 @@ export default function Header() {
       {/* 主导航 */}
       <div className={`border-b border-line bg-white/95 backdrop-blur transition-shadow ${scrolled ? "shadow-[0_6px_20px_-12px_rgba(17,24,39,0.25)]" : ""}`}>
         <div className="container-x flex h-16 items-center justify-between gap-4 md:h-[74px]">
-          <Logo />
+          <Logo lang={isEn ? "en" : "zh"} />
 
           <nav className="hidden items-center gap-0.5 lg:flex">
-            {nav.map((item) => (
+            {items.map((item) => (
               <div key={item.href} className="group relative">
                 <Link
                   href={item.href}
@@ -88,11 +95,11 @@ export default function Header() {
 
           <div className="hidden shrink-0 items-center gap-3 lg:flex">
             <a href={`tel:${site.phone}`} className="flex flex-col leading-tight whitespace-nowrap max-xl:hidden">
-              <span className="text-[11px] text-ink-3">销售热线</span>
+              <span className="text-[11px] text-ink-3">{t.hotline}</span>
               <span className="num text-[16px] font-semibold text-brand">{site.phoneDisplay}</span>
             </a>
-            <Link href="/contact/" className="btn-accent h-10 whitespace-nowrap">
-              获取报价
+            <Link href={isEn ? "/en/contact/" : "/contact/"} className="btn-accent h-10 whitespace-nowrap">
+              {t.quote}
               <span aria-hidden>→</span>
             </Link>
           </div>
@@ -115,7 +122,11 @@ export default function Header() {
         {open && (
           <div className="border-t border-line bg-white lg:hidden">
             <div className="container-x py-2">
-              {nav.map((item) => (
+              <div className="flex items-center justify-between border-b border-line/70 py-2">
+                <span className="text-[12px] text-ink-3">语言 / Language</span>
+                <LangSwitch variant="light" />
+              </div>
+              {items.map((item) => (
                 <div key={item.href} className="border-b border-line/70 last:border-0">
                   <Link href={item.href} className="flex h-11 items-center justify-between text-[15px] text-ink">
                     {item.label}

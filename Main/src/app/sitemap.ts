@@ -22,6 +22,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/news/",
     "/contact/",
     "/careers/",
+    "/en/",
+    "/en/products/",
+    "/en/cases/",
+    "/en/about/",
+    "/en/contact/",
   ];
 
   const entries: MetadataRoute.Sitemap = staticPaths.map((p) => ({
