@@ -16,7 +16,7 @@ export default function ProductsPage() {
     <>
       <Breadcrumb
         items={[{ label: "产品中心" }]}
-        action={{ href: "/products/specs/", label: "按规格浏览 →" }}
+        action={{ href: "/products/specs/", label: "按参数选型 →" }}
       />
 
       <section className="relative overflow-hidden bg-brand-dark">
@@ -26,9 +26,9 @@ export default function ProductsPage() {
           <p className="eyebrow eyebrow-light">PRODUCTS</p>
           <h1 className="h1 mt-3 text-white">产品中心</h1>
           <p className="lead mt-5 max-w-3xl text-white/70">
-            {categories.length} 大系列 {products.length} 款主力产品，口径覆盖 DN
+            先看实物，再按参数选型。{categories.length} 大系列 {products.length} 款主力产品，口径覆盖 DN
             {Math.min(...products.filter((p) => p.dnRange[0] >= 16).map((p) => p.dnRange[0]))}–{Math.max(...products.map((p) => p.dnRange[1]))}。
-            每款产品提供口径、壁厚、尺寸比、压力等级（或环刚度）与理论米重的完整规格表，支持按口径区间筛选并导出 CSV。
+            已确认的产品资料图直接展示，暂缺图片的标注“实拍整理中”，仍可查看口径、壁厚、压力等级（或环刚度）与规格参数，支持筛选并导出 CSV。
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             {categories.map((c) => (

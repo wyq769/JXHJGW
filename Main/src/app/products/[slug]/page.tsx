@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumb from "@/components/Breadcrumb";
-import MediaFrame from "@/components/MediaFrame";
 import PipeSection from "@/components/PipeSection";
 import PipeRing from "@/components/PipeRing";
 import ProductCard from "@/components/ProductCard";
+import ProductGallery from "@/components/ProductGallery";
 import SpecExplorer from "@/components/SpecExplorer";
 import InquiryForm from "@/components/InquiryForm";
 import { getCategory, getProduct, products } from "@/content/products";
+import { getProductPhotos } from "@/content/productMedia";
 import { solutions } from "@/content/solutions";
 import { site } from "@/content/site";
 
@@ -33,6 +34,7 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
   const cat = getCategory(p.category)!;
   const related = products.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 4);
   const relatedSolutions = solutions.filter((s) => s.products.includes(p.slug));
+  const photos = getProductPhotos(p.slug);
 
   const dnOptions = Array.from(new Set(p.spec.rows.map((r) => (String(r[0]).startsWith("Φ") ? String(r[0]) : `DN${r[0]}`))));
   const pnList = p.stiffness ?? p.pressure ?? [];
@@ -48,7 +50,7 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
       {/* 产品头部 */}
       <section className="border-b border-line bg-white">
         <div className="container-x grid gap-10 py-10 md:grid-cols-12 md:py-14">
-          <div className="md:col-span-7">
+          <div className={photos.length ? "md:col-span-6" : "md:col-span-7"}>
             <div className="flex flex-wrap items-center gap-2">
               <span className="tag-brand">{p.material}</span>
               <span className="tag">{cat.name}</span>
@@ -84,31 +86,42 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
             </div>
           </div>
 
-          <div className="md:col-span-5">
-            <div className="rounded-xs border border-line bg-soft p-4">
-              {sec ? (
-                <PipeSection dn={sec.dn} en={sec.en} sdr={sec.sdr} pn={sec.pn} className="w-full" />
-              ) : (
-                <div className="flex min-h-[300px] flex-col items-center justify-center gap-3 px-6 text-center">
-                  <PipeRing color="#12507F" size={96} />
-                  <p className="text-[13px] leading-[1.9] text-ink-2">
-                    具体规格与配置以
-                    <a href="#spec" className="mx-1 text-brand hover:underline">
-                      规格参数表
-                    </a>
-                    为准，选型可致电销售工程师。
-                  </p>
+          <div className={photos.length ? "md:col-span-6" : "md:col-span-5"}>
+            {photos.length > 0 ? (
+              <ProductGallery photos={photos} productName={p.name} priority />
+            ) : (
+              <div className="rounded-xs border border-line bg-soft p-4">
+                <div className="mb-3 flex items-center justify-between gap-3 px-1">
+                  <span className="inline-flex items-center gap-2 text-[12px] font-medium text-brand">
+                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand/60" />
+                    实拍整理中
+                  </span>
+                  <span className="text-[11px] text-ink-3">{sec ? "结构示意图" : "产品示意"}</span>
                 </div>
-              )}
-              <div className="flex items-center justify-between border-t border-line px-2 pt-3 text-[11px] text-ink-3">
-                <span>
-                  {sec ? `示例规格：DN${sec.dn} · ${sec.sdr} · ${sec.pn}` : `共 ${p.spec.rows.length} 种常规规格`}
-                </span>
-                <a href="#spec" className="text-brand hover:underline">
-                  全部规格 →
-                </a>
+                {sec ? (
+                  <PipeSection dn={sec.dn} en={sec.en} sdr={sec.sdr} pn={sec.pn} className="w-full" />
+                ) : (
+                  <div className="flex min-h-[300px] flex-col items-center justify-center gap-3 px-6 text-center">
+                    <PipeRing color="#12507F" size={96} />
+                    <p className="text-[13px] leading-[1.9] text-ink-2">
+                      具体规格与配置以
+                      <a href="#spec" className="mx-1 text-brand hover:underline">
+                        规格参数表
+                      </a>
+                      为准，选型可致电销售工程师。
+                    </p>
+                  </div>
+                )}
+                <div className="flex items-center justify-between border-t border-line px-2 pt-3 text-[11px] text-ink-3">
+                  <span>
+                    {sec ? `示例规格：DN${sec.dn} · ${sec.sdr} · ${sec.pn}` : `共 ${p.spec.rows.length} 种常规规格`}
+                  </span>
+                  <a href="#spec" className="text-brand hover:underline">
+                    全部规格 →
+                  </a>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </section>
@@ -163,14 +176,6 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
               </a>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* 产品影像 */}
-      <section className="border-t border-line bg-white py-10 md:py-12">
-        <div className="container-x grid gap-4 md:grid-cols-2">
-          <MediaFrame alt={`${p.name} 产品实拍`} label={`${p.name} 产品实拍位`} hint="白底或浅灰底，横构图 1600×900" ratio="16/9" />
-          <MediaFrame alt={`${p.name} 应用场景`} label={`${p.name} 应用场景实拍位`} hint="现场施工/敷设照片，横构图 1600×900" ratio="16/9" />
         </div>
       </section>
 
