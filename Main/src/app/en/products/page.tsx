@@ -1,12 +1,51 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { products } from "@/content/products";
+import { getProductPhotos } from "@/content/productMedia";
 import { seriesEn, productEn } from "@/content/site-en";
+import { materialColor } from "@/content/site";
+import PipeRing from "@/components/PipeRing";
 
 export const metadata: Metadata = {
   title: { absolute: "Products | Huijie Pipe Industry" },
   description: "PE water pipes, HDPE structured-wall sewer pipes, plastic inspection chambers, MPP cable conduits and PE gas pipes, DN20–DN3000.",
   alternates: { canonical: "/en/products/" },
+};
+
+const materialEn: Record<string, string> = {
+  "钢丝 + PE100": "Steel wire + PE100",
+  "钢带 + PE": "Steel strip + PE",
+  "SMC 复合材料": "SMC composite",
+};
+
+const connectionEn: Record<string, string> = {
+  热熔对接: "Butt fusion",
+  电熔连接: "Electrofusion",
+  法兰连接: "Flanged",
+  热熔承插: "Socket fusion",
+  电熔焊接: "Electrofusion welding",
+  承插胶圈: "Gasket socket",
+  热熔带: "Hot-melt tape",
+  承插电熔: "Socket electrofusion",
+  电熔: "Electrofusion",
+  "承插 + 胶圈": "Push-fit + gasket",
+  现场开孔: "Field opening",
+  井座承插: "Chamber-base socket",
+  "螺栓固定（重载）": "Bolted (heavy-duty)",
+  承插: "Push-fit",
+  螺栓固定: "Bolted",
+  "承插 + 管枕": "Push-fit + pipe cradle",
+  承插胶粘: "Solvent-cemented socket",
+  "承插 + 直接头": "Push-fit + coupler",
+  直接头: "Coupler",
+};
+
+const rangeEn: Record<string, string> = {
+  "井筒 DN200–630": "Shaft DN200–630",
+  "圆形 Φ450–Φ700 / 方形 450×300–800×1200": "Round Φ450–Φ700 / Square 450×300–800×1200",
+  "一路 – 八路": "1–8 meter positions",
+  "Φ110（7 孔）": "Φ110 (7 holes)",
 };
 
 export default function EnProducts() {
@@ -43,27 +82,79 @@ export default function EnProducts() {
               </div>
               <p className="mt-3 max-w-2xl text-[13.5px] leading-[1.9] text-ink-2">{s.desc}</p>
               <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {list.map((p) => (
-                  <div key={p.slug} className="card flex flex-col p-5">
-                    <h3 className="text-[15px] font-semibold text-ink">{productEn[p.slug]?.name ?? p.name}</h3>
-                    <p className="mt-2 text-[12.5px] leading-[1.8] text-ink-2">{productEn[p.slug]?.summary}</p>
-                    <dl className="mt-3 space-y-1.5 border-t border-line pt-3 text-[12px]">
-                      <div className="flex justify-between gap-3">
-                        <dt className="text-ink-3">Range</dt>
-                        <dd className="num text-right text-ink">{p.dnLabel ?? `DN${p.dnRange[0]}–${p.dnRange[1]}`}</dd>
+                {list.map((p) => {
+                  const photo = getProductPhotos(p.slug)[0];
+                  const color = materialColor[p.material] ?? "#12507F";
+                  return (
+                    <article key={p.slug} className="card group relative flex flex-col overflow-hidden">
+                      <span aria-hidden className="absolute inset-x-0 top-0 z-10 h-[3px]" style={{ background: color }} />
+                      <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-soft">
+                        {photo ? (
+                          <Image
+                            src={photo.src}
+                            alt={photo.alt}
+                            fill
+                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          />
+                        ) : (
+                          <div
+                            className="absolute inset-0 flex flex-col items-center justify-center gap-2.5"
+                            style={{ background: `radial-gradient(circle at 50% 42%, ${color}1f, transparent 60%)` }}
+                          >
+                            <PipeRing color={color} size={78} />
+                            <span className="rounded-full border border-brand/15 bg-white/90 px-3 py-1 text-[12px] font-medium text-brand shadow-sm">
+                              实拍整理中
+                            </span>
+                            <span className="text-[11px] text-ink-3">Photos in preparation</span>
+                          </div>
+                        )}
+                        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-brand shadow-sm backdrop-blur">
+                          {s.en}
+                        </span>
+                        {photo && (
+                          <span className="absolute bottom-3 right-3 rounded-full bg-ink/70 px-2.5 py-1 text-[10px] font-medium tracking-wide text-white backdrop-blur">
+                            Corporate brochure image
+                          </span>
+                        )}
                       </div>
-                      <div className="flex justify-between gap-3">
-                        <dt className="text-ink-3">{p.stiffness ? "Stiffness" : p.pressure ? "Pressure" : "Joining"}</dt>
-                        <dd className="text-right text-ink">
-                          {(p.stiffness ?? p.pressure)?.join(" / ") ?? p.connection.join(" / ")}
-                        </dd>
+                      <div className="flex flex-1 flex-col p-5">
+                        <span className="tag self-start !bg-brand-tint !text-brand">
+                          {materialEn[p.material] ?? p.material}
+                        </span>
+                        <h3 className="mt-2.5 text-[15px] font-semibold text-ink">
+                          {productEn[p.slug]?.name ?? p.name}
+                        </h3>
+                        <p className="mt-2 line-clamp-2 text-[12.5px] leading-[1.8] text-ink-2">
+                          {productEn[p.slug]?.summary}
+                        </p>
+                        <dl className="mt-4 space-y-1.5 border-t border-line pt-3 text-[12px]">
+                          <div className="flex items-baseline justify-between gap-3">
+                            <dt className="shrink-0 text-ink-3">Range</dt>
+                            <dd
+                              className="num line-clamp-1 text-right text-ink"
+                              title={p.dnLabel ? (rangeEn[p.dnLabel] ?? p.dnLabel) : undefined}
+                            >
+                              {p.dnLabel
+                                ? (rangeEn[p.dnLabel] ?? p.dnLabel)
+                                : `DN${p.dnRange[0]}–${p.dnRange[1]}`}
+                            </dd>
+                          </div>
+                          <div className="flex items-baseline justify-between gap-3">
+                            <dt className="shrink-0 text-ink-3">
+                              {p.stiffness ? "Stiffness" : p.pressure ? "Pressure" : "Joining"}
+                            </dt>
+                            <dd className="text-right text-ink">
+                              {(p.stiffness ?? p.pressure)?.join(" / ") ??
+                                p.connection.map((c) => connectionEn[c] ?? c).join(" / ")}
+                            </dd>
+                          </div>
+                        </dl>
+                        <p className="mt-auto pt-4 text-[12px] text-brand">Specifications on request</p>
                       </div>
-                    </dl>
-                    <p className="mt-auto pt-4 text-[12px] text-brand">
-                      Specifications on request
-                    </p>
-                  </div>
-                ))}
+                    </article>
+                  );
+                })}
               </div>
             </div>
           </section>
