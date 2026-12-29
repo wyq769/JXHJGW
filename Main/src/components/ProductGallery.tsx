@@ -71,7 +71,7 @@ export default function ProductGallery({
         <span aria-hidden className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-brand/10 text-[10px] font-semibold text-brand">
           i
         </span>
-        更多结构细节与应用场景实拍整理中，后续将持续补充。
+        本图为企业画册资料图，用于辅助识别产品外观；结构、尺寸与性能参数请以规格表和订货技术协议为准。
       </p>
     </div>
   );

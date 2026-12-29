@@ -33,9 +33,9 @@ export default function ProductCard({ p }: { p: Product }) {
           >
             <PipeRing color={color} size={78} />
             <span className="rounded-full border border-brand/15 bg-white/90 px-3 py-1 text-[12px] font-medium text-brand shadow-sm">
-              实拍整理中
+              结构示意
             </span>
-            <span className="text-[11px] text-ink-3">可先查看规格参数</span>
+            <span className="text-[11px] text-ink-3">外观以实物样品为准</span>
           </div>
         )}
 
@@ -75,7 +75,7 @@ export default function ProductCard({ p }: { p: Product }) {
           </div>
         </dl>
         <span className="mt-auto inline-flex items-center gap-1 pt-4 text-[13px] text-brand">
-          {photo ? "查看实物与参数" : "查看规格参数"}
+          {photo ? "查看资料图与参数" : "查看规格参数"}
           <span className="transition-transform group-hover:translate-x-1">→</span>
         </span>
       </div>

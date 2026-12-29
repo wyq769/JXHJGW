@@ -34,7 +34,7 @@ export default async function NewsDetailPage({
     <>
       <Breadcrumb
         items={[
-          { label: "新闻资讯", href: "/news/" },
+          { label: "选型指南", href: "/news/" },
           { label: n.category },
         ]}
       />
@@ -53,7 +53,7 @@ export default async function NewsDetailPage({
 
           <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-6">
             <Link href="/news/" className="btn-outline">
-              ← 返回列表
+              ← 返回选型指南
             </Link>
             <Link href="/contact/" className="btn-accent">
               联系我们
@@ -64,7 +64,7 @@ export default async function NewsDetailPage({
 
       <section className="section border-t border-line bg-soft">
         <div className="container-x">
-          <h2 className="h3 text-ink">其他资讯</h2>
+          <h2 className="h3 text-ink">延伸阅读</h2>
           <div className="mt-5 divide-y divide-line border-t border-line">
             {others.map((o) => (
               <Link key={o.slug} href={`/news/${o.slug}/`} className="group flex flex-wrap items-baseline gap-4 py-4">

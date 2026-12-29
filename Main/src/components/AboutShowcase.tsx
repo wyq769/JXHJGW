@@ -20,17 +20,17 @@ const items: ShowcaseItem[] = [
     id: "campus",
     kicker: "SITE OVERVIEW",
     title: "厂区全景",
-    alt: "江西惠洁管业厂区全景",
-    hint: "横构图实拍图整理中",
-    description: "展示江西惠洁厂区的整体环境与功能布局，点击可进入大图展示层，查看厂区面貌与场景说明。",
+    alt: "惠洁管业厂区功能布局示意",
+    hint: "厂区布局示意 · 非实景照片",
+    description: "以功能分区和参观动线为线索了解厂区布局。示意图用于帮助理解厂区组织方式，不代表具体建筑外观或现场实景；到厂参观请提前电话联系确认安排。",
   },
   {
     id: "workshop",
     kicker: "EXTRUSION WORKSHOP",
     title: "挤出车间",
-    alt: "江西惠洁管业挤出车间",
-    hint: "横构图实拍图整理中",
-    description: "聚焦挤出车间现场与设备布置，点击可进入大图展示层，后续将补充生产线细节与实拍图。",
+    alt: "挤出成型工艺环节示意",
+    hint: "挤出成型工艺示意 · 非实景照片",
+    description: "挤出成型通常包含原料上料与干燥、塑化挤出、口模定型、冷却、牵引与定长切割等环节。不同材质和管型的设备配置、工艺参数会有所不同，示意图不代表具体产线布局。",
   },
 ];
 
@@ -134,9 +134,9 @@ export default function AboutShowcase() {
                 <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 px-5 pb-4 text-center text-brand/70">
                   <ShowcaseGlyph kind={item.id} />
                   <span className="rounded-full border border-brand/15 bg-white/90 px-3 py-1 text-[12px] font-medium text-brand shadow-sm">
-                    实拍整理中
+                    示意导览
                   </span>
-                  <span className="text-[11px] text-ink-3">点击查看展示说明</span>
+                  <span className="text-[11px] text-ink-3">点击查看示意大图与说明</span>
                 </div>
               )}
               {item.src && item.source && (
@@ -186,9 +186,9 @@ export default function AboutShowcase() {
                 <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 px-14 text-center text-brand/70 sm:px-20">
                   <ShowcaseGlyph kind={current.id} large />
                   <span className="rounded-full border border-brand/15 bg-white/90 px-4 py-1.5 text-[13px] font-medium text-brand shadow-sm">
-                    实拍整理中
+                    示意导览
                   </span>
-                  <span className="text-[12px] leading-relaxed text-ink-3">{current.hint}，将在补充后更新至本展示层。</span>
+                  <span className="text-[12px] leading-relaxed text-ink-3">{current.hint}</span>
                 </div>
               )}
 

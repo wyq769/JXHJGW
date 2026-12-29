@@ -104,9 +104,9 @@ export default function EnProducts() {
                           >
                             <PipeRing color={color} size={78} />
                             <span className="rounded-full border border-brand/15 bg-white/90 px-3 py-1 text-[12px] font-medium text-brand shadow-sm">
-                              实拍整理中
+                              Schematic illustration
                             </span>
-                            <span className="text-[11px] text-ink-3">Photos in preparation</span>
+                            <span className="text-[11px] text-ink-3">Refer to specifications</span>
                           </div>
                         )}
                         <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-brand shadow-sm backdrop-blur">

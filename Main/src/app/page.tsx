@@ -1,495 +1,453 @@
-﻿import Link from "next/link";
-import PipeSection from "@/components/PipeSection";
-import PipeRing from "@/components/PipeRing";
-import SectionHeading from "@/components/SectionHeading";
+import type { Metadata } from "next";
+import Link from "next/link";
 import BoreChart from "@/components/BoreChart";
-import WallSection from "@/components/WallSection";
-import ProductCard from "@/components/ProductCard";
 import CaseCard from "@/components/CaseCard";
+import PipeSection from "@/components/PipeSection";
+import ProductCard from "@/components/ProductCard";
 import QuickFinder from "@/components/QuickFinder";
-import MediaFrame from "@/components/MediaFrame";
 import Reveal from "@/components/Reveal";
-import { categories, products } from "@/content/products";
-import { solutions } from "@/content/solutions";
+import SectionHeading from "@/components/SectionHeading";
+import WallSection from "@/components/WallSection";
 import { cases } from "@/content/cases";
 import { news } from "@/content/news";
-import { materialColor, site } from "@/content/site";
+import { categories, products } from "@/content/products";
+import { site } from "@/content/site";
 
-const CN_NUM = ["零","一","二","三","四","五","六","七","八"];
-  const dnMax = Math.max(...products.map((p) => p.dnRange[1]));
-const dnMin = Math.min(...products.filter((p) => p.dnRange[0] >= 16).map((p) => p.dnRange[0]));
-const standardList = Array.from(new Set(products.map((p) => p.standard)));
+export const metadata: Metadata = {
+  title: { absolute: "江西惠洁管业科技有限公司｜工程塑料管道选型与规格资料" },
+  description:
+    "江西惠洁管业科技有限公司官网。围绕给水、排水排污、检查井与配套、电力通讯、燃气五大系列，提供管材产品、规格参数、选型工具与工程案例参考。",
+};
+
+const dnMax = Math.max(...products.map((product) => product.dnRange[1]));
+const dnMin = Math.min(...products.filter((product) => product.dnRange[0] >= 16).map((product) => product.dnRange[0]));
+const standardCount = new Set(products.map((product) => product.standard)).size;
+
 const hot = ["pe-water-pipe", "hdpe-double-wall-corrugated", "mpp-power-pipe", "pe-gas-pipe"]
-  .map((s) => products.find((p) => p.slug === s)!)
-  .filter(Boolean);
+  .map((slug) => products.find((product) => product.slug === slug))
+  .filter((product): product is (typeof products)[number] => Boolean(product));
 
-const stats = [
-  { k: `${categories.length}`, u: "大产品系列", d: "给水 / 排水 / 检查井 / 电力通讯 / 燃气" },
-  { k: `${products.length}`, u: "款主力产品", d: "每款都带规格矩阵" },
-  { k: `DN${dnMin}–${dnMax}`, u: "口径覆盖", d: "盘管、直管、结构壁管" },
-  { k: `${standardList.length}`, u: "项执行标准", d: "GB/T、CJ/T、DL/T、YD/T" },
+const categoryNotes: Record<string, string> = {
+  "water-supply": "给水与市政输配",
+  drainage: "雨污水与埋地排水",
+  inspection: "井体、井筒与配套",
+  "power-telecom": "埋地电力与通信",
+  gas: "埋地燃气输配",
+};
+
+const scenarios = [
+  {
+    no: "01",
+    title: "市政给水与园区供水",
+    desc: "从给水管材到配套管件，关注公称压力、口径、连接方式与敷设条件。",
+    href: "/products/#water-supply",
+    link: "查看给水系列",
+    tags: ["PE100 给水管", "钢丝网骨架复合管"],
+  },
+  {
+    no: "02",
+    title: "雨污排水与检查井配套",
+    desc: "按埋深、地面荷载与回填条件核对环刚度，并把井体、井筒和盖座一起选。",
+    href: "/products/#drainage",
+    link: "查看排水排污系列",
+    tags: ["HDPE 双壁波纹管", "PP-HM 波纹管", "塑料检查井"],
+  },
+  {
+    no: "03",
+    title: "电力与通信埋地管网",
+    desc: "区分非开挖电力排管、站内护套与多孔通信管道，按设计要求选等级与连接。",
+    href: "/products/#power-telecom",
+    link: "查看电力通讯系列",
+    tags: ["MPP 电力护套管", "七孔梅花管"],
+  },
+  {
+    no: "04",
+    title: "埋地燃气输配",
+    desc: "核对专用标准、SDR 与压力等级、连接方式，以及项目要求的质量文件。",
+    href: "/products/#gas",
+    link: "查看燃气系列",
+    tags: ["PE100 燃气管材"],
+  },
 ];
 
-const values = [
-  { t: "按参数选型，不靠猜", d: "每个产品页提供口径、壁厚、尺寸比、压力等级与理论米重的完整规格表，支持按 DN 区间筛选与 CSV 导出。" },
-  { t: "出厂检验与报告", d: "按 GB/T 与行业标准组织检验项目，可随货提供出厂检验报告，支持第三方检测委托。" },
-  { t: "常规口径备货交付", d: "常用口径与压力等级常备库存，非常规规格按订单排产，交付周期提前告知。" },
-  { t: "施工技术支持", d: "提供热熔/电熔工艺参数、回填与试压建议，必要时派技术人员配合现场交底。" },
-];
-
-const quality = [
-  { k: "原料", v: "PE100 / PE80 专用料，入厂核验牌号与批次" },
-  { k: "过程", v: "在线壁厚、外径监测 + 定尺切割记录" },
-  { k: "成品", v: "静液压、环刚度、落锤冲击、拉伸屈服强度" },
-  { k: "追溯", v: "按订单批次归档检验数据与焊口参数" },
-];
-
-const intro = [
-  { t: "自有挤出生产线", d: "PE、PVC-U、PP-R 管材与结构壁管分线生产，常用口径常备库存。" },
-  { t: "先给数据，再谈价格", d: "报价单直接对应口径、壁厚与执行标准，减少来回确认。" },
-  { t: "江西本地交付", d: "厂址在永修云山经济开发区，省内项目供货与技术支持响应更快。" },
-];
-
-const flow = [
-  { t: "询价与选型", d: "给出用途、口径、压力与用量，我们回参数建议与报价。" },
-  { t: "确认排产", d: "常规口径现货直发，非常规规格确认交期后下单。" },
-  { t: "生产与在线检测", d: "在线壁厚外径监测 + 定尺记录，按批次留档。" },
-  { t: "出厂检验", d: "静液压、环刚度等项目按标准抽检，随货出报告。" },
-  { t: "发运到场", d: "直管 6/9/12m、盘管 100/200m，省内专线配送。" },
+const principles = [
+  {
+    no: "A",
+    title: "先问工况",
+    desc: "用途、介质、埋设环境与设计条件，是选型的前置信息。",
+  },
+  {
+    no: "B",
+    title: "再对参数",
+    desc: "把口径、壁厚、压力或环刚度、连接方式放在同一套标准口径下核对。",
+  },
+  {
+    no: "C",
+    title: "最后落合同",
+    desc: "价格、交期、运输、检验文件与验收边界，以双方确认的合同或技术协议为准。",
+  },
 ];
 
 export default function Home() {
-  const newsSorted = [...news].sort((a, b) => b.date.localeCompare(a.date));
+  const guides = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-brand-dark pb-44 md:pb-48">
+      <section className="relative overflow-hidden bg-brand-dark">
         <div className="absolute inset-0 hero-mask" />
         <div className="absolute inset-0 hero-grid opacity-50" />
-        {/* 图纸角标：四角细线，给深色台面一个"图纸"的身份 */}
         <span aria-hidden className="corner-mark left-4 top-4 border-l border-t md:left-8 md:top-8" />
         <span aria-hidden className="corner-mark right-4 top-4 border-r border-t md:right-8 md:top-8" />
-        <span aria-hidden className="corner-mark bottom-4 left-4 border-b border-l md:bottom-8 md:left-8" />
-        <span aria-hidden className="corner-mark bottom-4 right-4 border-b border-r md:bottom-8 md:right-8" />
-        <div className="absolute -left-44 top-0 h-[460px] w-[460px] rounded-full bg-[#1E6FA8]/25 blur-[130px]" />
-        <div className="container-x relative grid gap-12 pb-2 pt-12 md:grid-cols-12 md:items-center md:pt-16">
-          <div className="md:col-span-7 anim-in">
-            <span aria-hidden className="rule-red mb-5 block" />
-            <p className="flex items-center gap-3 text-[12px] tracking-[0.2em] text-white/50">
-              <span className="h-px w-8 bg-white/40" />
-              JIANGXI HUIJIE · 塑料管道制造
-            </p>
-            <h1 className="mt-5 text-[34px] font-bold leading-[1.12] text-white md:text-[56px] md:leading-[1.06]">
-              专注塑料管道制造
-              <span className="mt-2 block text-[19px] font-semibold leading-[1.5] text-[#8FC0E8] md:text-[32px]">
-                全口径 · 全材质 · 可查规格
-              </span>
-            </h1>
-            <p className="mt-6 max-w-xl text-[15px] leading-[1.95] text-white/70">
-              给水 · 排水排污 · 检查井配套 · 电力通讯 · 燃气五大系列，口径覆盖 <span className="whitespace-nowrap">DN{dnMin}–DN{dnMax}</span>。
-              每一款产品都按「口径 / 壁厚 / 材质」给出可核对的规格数据，让选型与报价不再靠口头描述。
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="/contact/" className="btn-accent px-7">
-                获取报价
-                <span aria-hidden>→</span>
-              </Link>
-              <Link href="/products/" className="btn-ghost px-7">
-                查看产品规格
-              </Link>
-              <a href={`tel:${site.phone}`} className="ml-1 text-[14px] text-white/60 hover:text-white">
-                销售热线 <span className="num ml-1 text-[16px] font-semibold text-white">{site.phoneDisplay}</span>
-              </a>
-            </div>
-          </div>
+        <div aria-hidden className="absolute -left-44 -top-20 h-[460px] w-[460px] rounded-full bg-[#1E6FA8]/25 blur-[130px]" />
+        <div aria-hidden className="absolute -right-32 top-24 h-96 w-96 rounded-full bg-[#1E6FA8]/15 blur-[100px]" />
 
-          <div className="relative md:col-span-5">
-            <div className="glow-brand rounded-xs border border-white/10 bg-white/[0.05] p-4 backdrop-blur-sm">
-              <PipeSection dn={315} en={18.7} sdr="SDR17" pn="PN1.0" className="w-full" />
-              <div className="flex items-center justify-between border-t border-white/10 px-2 pt-3 text-[11px] text-white/45">
-                <span>示例：PE100 给水管 DN315 · SDR17 · PN1.0</span>
-                <Link href="/products/pe-water-pipe/" className="text-[#8FC0E8] hover:underline">
-                  规格表 →
-                </Link>
+        <div className="container-x relative pb-36 pt-14 md:pb-44 md:pt-20">
+          <div className="grid gap-12 md:grid-cols-12 md:items-center">
+            <div className="anim-in md:col-span-7">
+              <p className="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-white/50">
+                <span className="h-[2px] w-8 bg-accent" />
+                JIANGXI HUIJIE · 工程塑料管道
+              </p>
+              <h1 className="mt-6 text-[38px] font-bold leading-[1.12] tracking-tight text-white md:text-[62px] md:leading-[1.08]">
+                把管材选对，
+                <span className="mt-2 block bg-gradient-to-r from-[#c7e1f6] via-white to-[#8FC0E8] bg-clip-text text-transparent">把参数说清。</span>
+              </h1>
+              <p className="mt-6 max-w-xl text-[15px] leading-[1.95] text-white/70 md:text-[16px]">
+                从给水、排水排污到检查井、电力通讯与燃气，
+                用统一的产品资料、规格表与工程图谱，
+                帮助你把需求、参数和报价衔接起来。
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a href="#quick-finder" className="btn-accent px-6">按工况快速选型 <span aria-hidden>↓</span></a>
+                <Link href="/products/" className="btn-ghost px-6">浏览产品中心</Link>
+                <a href={`tel:${site.phone}`} className="ml-1 inline-flex items-center gap-2 text-[13px] text-white/65 transition-colors hover:text-white">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92z" /></svg>
+                  </span>
+                  销售热线 <span className="num text-[15px] font-semibold text-white">{site.phoneDisplay}</span>
+                </a>
+              </div>
+              <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[12px] text-white/45">
+                {categories.map((category) => (
+                  <span key={category.slug} className="inline-flex items-center gap-1.5"><span className="h-1 w-1 rounded-full bg-[#8FC0E8]" />{category.name}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative md:col-span-5">
+              <div className="glow-brand relative rounded-xs border border-white/10 bg-white/[0.055] p-4 backdrop-blur-sm md:p-5">
+                <div className="flex items-center justify-between px-1 pb-3 text-[10px] uppercase tracking-[0.18em] text-white/40">
+                  <span>SPECIMEN / 规格示例</span>
+                  <span className="num">PE100 · DN315</span>
+                </div>
+                <div className="rounded-[2px] border border-white/[0.06] bg-[#082a46]/50 p-1">
+                  <PipeSection dn={315} en={18.7} sdr="SDR17" pn="PN1.0" className="w-full" />
+                </div>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1">
+                  <span className="text-[11px] leading-[1.7] text-white/55">PE100 给水管 · SDR17 · PN1.0</span>
+                  <Link href="/products/pe-water-pipe/" className="text-[12px] font-medium text-[#9ecbf0] hover:underline">查看规格表 →</Link>
+                </div>
+                <div aria-hidden className="absolute -bottom-20 -left-4 hidden rounded-xs border border-white/10 bg-[#0e4167] px-4 py-3 shadow-xl md:block">
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-white/40">SELECTION FILE</p>
+                  <p className="num mt-1 text-[20px] font-semibold text-white">{products.length}<span className="ml-1 text-[12px] font-normal text-white/55">款在列产品</span></p>
+                </div>
               </div>
             </div>
           </div>
         </div>
+      </section>
 
-        {/* Hero 数据带 */}
-        <div className="container-x relative z-10 mt-10 md:mt-12">
-          <dl className="grid grid-cols-2 gap-y-7 border-t border-white/10 py-7 md:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.u} className="md:pr-6">
-                <dd className="stat-k text-[30px] font-bold leading-none text-white md:text-[38px]">{s.k}</dd>
-                <dt className="mt-2 text-[12px] tracking-wide text-white/55">{s.u}</dt>
-                <p className="mt-1 hidden text-[11px] leading-snug text-white/30 md:block">{s.d}</p>
+      <section id="quick-finder" className="relative z-20 -mt-20 scroll-mt-28 md:-mt-24">
+        <div className="container-x">
+          <div className="overflow-hidden rounded-xs border border-line bg-white shadow-[0_24px_70px_-38px_rgba(11,53,87,0.55)]">
+            <div className="flex flex-col gap-3 border-b border-line bg-[#f8fafc] px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-7">
+              <div className="flex items-center gap-3">
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-brand px-2.5 py-1 text-[11px] font-medium text-white">选型助手</span>
+                <p className="text-[13px] text-ink-2">不知道从哪一款看起？先选择用途，再输入设计口径。</p>
+              </div>
+              <Link href="/products/specs/" className="shrink-0 text-[12.5px] font-medium text-brand hover:underline">也可以直接查规格总表 →</Link>
+            </div>
+            <QuickFinder />
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-line bg-white py-8 md:py-10">
+        <div className="container-x">
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xs border border-line bg-line md:grid-cols-4">
+            {[
+              { k: `${categories.length}`, u: "大产品系列", d: "给水 / 排水 / 检查井 / 电力通讯 / 燃气" },
+              { k: `${products.length}`, u: "款在列产品", d: "统一资料结构与规格入口" },
+              { k: `DN${dnMin}–${dnMax}`, u: "在列口径范围", d: "覆盖盘管、直管与结构壁管" },
+              { k: `${standardCount}`, u: "项标准索引", d: "按产品对应执行标准整理" },
+            ].map((item) => (
+              <div key={item.u} className="bg-white px-5 py-5 md:px-6">
+                <dt className="text-[11px] text-ink-3">{item.u}</dt>
+                <dd className="num mt-1 text-[28px] font-semibold leading-tight tracking-tight text-brand">{item.k}</dd>
+                <p className="mt-1.5 text-[11.5px] leading-[1.7] text-ink-3">{item.d}</p>
               </div>
             ))}
           </dl>
         </div>
-        {/* 深蓝到浅色的过渡幕：只压在底部留白区，避免出现"一刀切"的接缝 */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-b from-transparent via-[#0B3557]/35 to-white md:h-64"
-        />
       </section>
 
-      {/* 快速选型 */}
-      <section className="container-x relative z-20 -mt-14 md:-mt-16">
-        <QuickFinder />
-      </section>
-
-      {/* 走进惠洁 */}
       <section className="section">
-        <div className="container-x grid gap-12 md:grid-cols-12 md:items-center md:gap-16">
-          <div className="md:col-span-6">
-            <div className="relative">
-              <MediaFrame
-                ratio="4/3"
-                alt="江西惠洁管业永修厂区与挤出生产线"
-                label="厂区 / 生产线实拍位"
-                hint="建议提供：厂房外景、挤出生产线、成品堆场各 1 张（横构图）"
-              />
-              <div className="absolute -bottom-8 right-0 hidden w-[44%] md:block">
-                <MediaFrame
-                  ratio="3/2"
-                  alt="质检与检测环节"
-                  label="检测实拍位"
-                  className="border-[6px] border-white shadow-[0_28px_56px_-34px_rgba(17,24,39,0.65)]"
-                />
+        <div className="container-x grid gap-10 md:grid-cols-12 md:items-center md:gap-14">
+          <Reveal className="md:col-span-6">
+            <div className="relative overflow-hidden rounded-xs bg-brand-dark p-6 text-white md:p-9">
+              <div className="absolute inset-0 hero-mask" />
+              <div className="absolute inset-0 hero-grid opacity-30" />
+              <div aria-hidden className="absolute -bottom-24 -right-20 h-72 w-72 rounded-full bg-[#1E6FA8]/30 blur-3xl" />
+              <div className="relative">
+                <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-white/40">
+                  <span>HUIJIE / MATERIAL MATRIX</span>
+                  <span className="num">EST. {site.founded}</span>
+                </div>
+                <div aria-hidden className="relative mx-auto my-8 flex h-[248px] w-[248px] items-center justify-center sm:h-[280px] sm:w-[280px]">
+                  <div className="absolute inset-0 rounded-full border border-white/10" />
+                  <div className="absolute inset-4 rounded-full border border-dashed border-white/15" />
+                  <div className="absolute inset-[38px] rounded-full bg-[conic-gradient(from_220deg,#6fb8e8,#1E6FA8_34%,#0B3557_62%,#2b7db3_82%,#6fb8e8)] shadow-[0_0_55px_rgba(62,147,208,0.24)] sm:inset-[44px]" />
+                  <div className="absolute inset-[64px] rounded-full border border-white/25 bg-[#0c3a5e] shadow-[inset_0_0_24px_rgba(4,24,41,0.7)] sm:inset-[74px]" />
+                  <div className="absolute inset-[92px] rounded-full bg-gradient-to-br from-white to-[#d9e9f6] shadow-[inset_0_2px_12px_rgba(11,53,87,0.35)] sm:inset-[106px]" />
+                  <div className="relative z-10 text-center text-brand-dark">
+                    <span className="block text-[10px] font-medium tracking-[0.18em] text-brand/60">EXAMPLE</span>
+                    <span className="num mt-1 block text-[26px] font-semibold leading-none text-brand-dark">DN315</span>
+                    <span className="mt-1 block text-[11px] text-brand-dark/65">PE100 · SDR17</span>
+                  </div>
+                  <span className="absolute left-0 top-1/2 -translate-y-8 text-[10px] tracking-[0.12em] text-white/45">材质 MATERIAL</span>
+                  <span className="absolute right-0 top-5 text-[10px] tracking-[0.12em] text-white/45">结构 STRUCTURE</span>
+                  <span className="absolute bottom-5 right-2 text-[10px] tracking-[0.12em] text-white/45">标准 STANDARD</span>
+                </div>
+                <div className="grid grid-cols-3 gap-3 border-t border-white/10 pt-5 text-center">
+                  <div><p className="num text-[24px] font-semibold">5</p><p className="mt-1 text-[11px] text-white/45">产品系列</p></div>
+                  <div className="border-x border-white/10"><p className="num text-[24px] font-semibold">18</p><p className="mt-1 text-[11px] text-white/45">在列产品</p></div>
+                  <div><p className="num text-[24px] font-semibold">1</p><p className="mt-1 text-[11px] text-white/45">统一资料口径</p></div>
+                </div>
+                <p className="mt-4 text-[11px] leading-[1.8] text-white/40">图示为管材剖面与资料结构示意，具体规格以对应产品页及合同技术协议为准。</p>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           <div className="md:col-span-6">
             <p className="eyebrow">走进惠洁</p>
-            <h2 className="h2 mt-3 text-ink">
-              一家把「参数写清楚」的
-              <br className="hidden md:block" />
-              江西管道制造企业
-            </h2>
-            <p className="mt-5 text-[14px] leading-[1.95] text-ink-2">
-              江西惠洁管业科技有限公司成立于 2023 年，位于江西省九江市永修县云山经济开发区，
-              主营塑料管道及配套制品的制造与销售，服务市政给排水、建筑给排水、电力通讯、燃气、
-              电力通讯与燃气工程。
+            <h2 className="h2 mt-2 text-ink">一家江西本土管业公司的<br className="hidden sm:block" />清晰表达</h2>
+            <p className="mt-5 text-[14.5px] leading-[1.95] text-ink-2">
+              {site.name}位于江西省九江市永修县。我们围绕工程管道的真实使用场景，
+              把分散的材质、规格、连接方式和标准索引整理成可查阅的产品资料，
+              让客户在询价前就能把需求建立在一个共同的语言上。
             </p>
-            <div className="mt-8 space-y-5">
-              {intro.map((it, i) => (
-                <div key={it.t} className="flex gap-4">
-                  <span className="stat-k mt-0.5 text-[13px] font-semibold text-brand">0{i + 1}</span>
+            <div className="mt-7 space-y-4">
+              {principles.map((item) => (
+                <div key={item.no} className="flex gap-4 border-b border-line pb-4 last:border-0">
+                  <span className="num flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-tint text-[13px] font-semibold text-brand">{item.no}</span>
                   <div>
-                    <p className="text-[15px] font-semibold text-ink">{it.t}</p>
-                    <p className="mt-1 text-[13px] leading-[1.85] text-ink-2">{it.d}</p>
+                    <h3 className="text-[15px] font-semibold text-ink">{item.title}</h3>
+                    <p className="mt-1 text-[13px] leading-[1.85] text-ink-2">{item.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
-            <Link href="/about/" className="mt-8 inline-flex items-center gap-1 text-[13px] text-brand hover:underline">
-              更多关于我们 <span aria-hidden>→</span>
-            </Link>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/about/" className="btn-primary">了解江西惠洁</Link>
+              <Link href="/quality/" className="btn-outline">品质与标准</Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 产品中心 */}
       <section className="section border-y border-line bg-soft">
         <div className="container-x">
           <SectionHeading
             num="01"
             eyebrow="产品中心"
-            title={`${CN_NUM[categories.length]}大系列，覆盖市政与建筑的管线需求`}
-            desc="按用途进入对应系列，可查看每个规格的口径、壁厚与压力/环刚度等级。"
+            title="按场景找产品，按规格做决定"
+            desc="五大系列、18 款在列产品。每款产品都按统一结构呈现关键参数与规格表；产品资料图用于识别外观，选型以参数与合同为准。"
             moreHref="/products/"
-            moreLabel="全部产品与规格"
+            moreLabel="查看全部产品"
           />
-          <div className="grid gap-4 md:grid-cols-3">
-            {categories.map((c) => {
-              const list = products.filter((p) => p.category === c.slug);
-              const color = materialColor[list[0]?.material ?? ""] ?? "#12507F";
+
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {categories.map((category, index) => {
+              const count = products.filter((product) => product.category === category.slug).length;
               return (
-                <Link
-                  key={c.slug}
-                  href={`/products/#${c.slug}`}
-                  className="group relative flex items-start gap-4 overflow-hidden rounded-xs border border-line bg-white p-5 transition-all hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_22px_48px_-30px_rgba(20,105,91,0.5)]"
-                >
-                  <span className="absolute inset-y-0 left-0 w-[3px]" style={{ background: color }} />
-                  <PipeRing color={color} size={62} />
-                  <div className="min-w-0">
-                    <h3 className="text-[16px] font-semibold text-ink group-hover:text-brand">{c.name}</h3>
-                    <p className="text-[11px] uppercase tracking-[0.14em] text-ink-3">{c.en}</p>
-                    <p className="mt-2 line-clamp-2 text-[12px] leading-[1.75] text-ink-2">{c.desc}</p>
-                    <p className="stat-k mt-2 text-[12px] text-ink-3">
-                      {list.length} 款产品 · {c.slug === "inspection" ? "井筒 / 井盖 / 水表箱" : `DN${Math.min(...list.filter((p) => p.dnRange[0] >= 16).map((p) => p.dnRange[0]))}–${Math.max(...list.map((p) => p.dnRange[1]))}`}
-                    </p>
+                <Link key={category.slug} href={`/products/#${category.slug}`} className="card card-hover group flex flex-col p-5">
+                  <div className="flex items-start justify-between">
+                    <span className="num text-[12px] font-semibold text-brand/65">0{index + 1}</span>
+                    <span className="text-[11px] text-ink-3">{count} 款</span>
                   </div>
+                  <h3 className="mt-5 text-[17px] font-semibold text-ink transition-colors group-hover:text-brand">{category.name}</h3>
+                  <p className="mt-1 text-[10.5px] uppercase tracking-[0.12em] text-ink-3">{category.en}</p>
+                  <p className="mt-3 text-[12.5px] leading-[1.8] text-ink-2">{categoryNotes[category.slug] ?? category.desc}</p>
+                  <span className="mt-auto pt-4 text-[12px] font-medium text-brand">查看系列 <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span></span>
                 </Link>
               );
             })}
           </div>
 
-          <div className="mt-12 flex items-end justify-between">
-            <p className="text-[13px] tracking-[0.18em] text-ink-3">HOT PRODUCTS · 常用规格</p>
-            <Link href="/products/" className="text-[13px] text-brand hover:underline">
-              查看全部 {products.length} 款 →
-            </Link>
+          <div className="mt-12 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">热选产品</p>
+              <h3 className="mt-2 text-[22px] font-semibold tracking-tight text-ink md:text-[26px]">从常用系列开始了解</h3>
+            </div>
+            <Link href="/products/specs/" className="text-[13px] font-medium text-brand hover:underline">进入规格总表筛选 →</Link>
           </div>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {hot.map((p) => (
-              <ProductCard key={p.slug} p={p} />
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {hot.map((product) => (
+              <ProductCard key={product.slug} p={product} />
             ))}
           </div>
         </div>
       </section>
 
-
-      {/* 口径谱 */}
-      <section className="section relative overflow-hidden bg-white">
+      <section className="section relative overflow-hidden bg-brand-dark text-white">
+        <div className="absolute inset-0 hero-mask" />
+        <div className="absolute inset-0 hero-grid opacity-25" />
         <div className="container-x relative">
-          <span className="sec-num hidden md:block" aria-hidden="true">02</span>
-          <div className="mb-8 max-w-2xl md:mb-10">
-            <p className="eyebrow">口径覆盖</p>
-            <h2 className="h2 mt-2 text-ink">从 DN20 到 DN3000，一条谱系看懂能做多大</h2>
-            <p className="mt-3 text-[14px] leading-[1.9] text-ink-2">
-              横轴是公称口径，圆的大小按口径等比。点任意一个口径，右侧给出覆盖该口径的产品与规格入口。
-            </p>
-          </div>
-          <BoreChart />
+          <SectionHeading
+            light
+            num="02"
+            eyebrow="规格工具"
+            title="不只看外观，更要看懂口径与管壁"
+            desc="从公称口径谱到结构壁剖面，把选型时容易忽略的尺寸关系画出来。以下为资料工具与结构示意，具体规格以产品页和合同为准。"
+            moreHref="/products/specs/"
+            moreLabel="打开规格总表"
+          />
+
+          <Reveal className="rounded-xs border border-white/10 bg-white p-5 text-ink shadow-[0_30px_80px_-50px_rgba(0,0,0,0.8)] md:p-8">
+            <div className="flex flex-col gap-2 border-b border-line pb-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-brand/70">BORE RANGE</p>
+                <h3 className="mt-1 text-[19px] font-semibold text-ink">公称口径谱 · DN{dnMin}–DN{dnMax}</h3>
+              </div>
+              <p className="text-[12px] text-ink-3">点击或悬停圆点，查看覆盖该口径的在列产品</p>
+            </div>
+            <div className="mt-5">
+              <BoreChart />
+            </div>
+          </Reveal>
+
+          <Reveal className="mt-5 grid gap-5 rounded-xs border border-white/10 bg-white p-5 text-ink md:grid-cols-12 md:items-center md:p-8">
+            <div className="md:col-span-8">
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="text-[11px] uppercase tracking-[0.18em] text-brand/70">WALL STRUCTURE</p>
+                <span className="rounded-full bg-brand-tint px-2.5 py-1 text-[11px] text-brand">结构壁示意</span>
+              </div>
+              <h3 className="mt-2 text-[19px] font-semibold text-ink">同是波纹管，先看懂壁结构</h3>
+              <div className="mt-3">
+                <WallSection />
+              </div>
+            </div>
+            <div className="border-t border-line pt-5 md:col-span-4 md:border-l md:border-t-0 md:pl-7 md:pt-0">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-brand/70">HOW TO READ</p>
+              <p className="mt-3 text-[14px] leading-[1.95] text-ink-2">
+                结构壁管的性能与壁结构、原料、环刚度等级和施工条件都有关系。
+                规格表给出可核对的尺寸与等级，设计与施工方案则决定具体工况下的适配性。
+              </p>
+              <Link href="/products/hdpe-double-wall-corrugated/" className="mt-4 inline-flex text-[13px] font-medium text-brand hover:underline">查看 HDPE 双壁波纹管规格 →</Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* 工厂与装备 */}
       <section className="section">
+        <div className="container-x">
+          <SectionHeading
+            num="03"
+            eyebrow="应用场景"
+            title="先想清楚用在哪里，再确定选什么"
+            desc="不同工程位置面对的压力、外荷载、接口与验收要求不同。以下从常见场景梳理选型关注点。"
+            moreHref="/products/"
+            moreLabel="按产品系列浏览"
+          />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {scenarios.map((item) => (
+              <Link key={item.no} href={item.href} className="card card-hover group flex flex-col p-6">
+                <div className="flex items-center justify-between">
+                  <span className="num text-[34px] font-semibold leading-none text-brand/15 transition-colors group-hover:text-brand/30">{item.no}</span>
+                  <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-[13px] text-ink-3 transition-colors group-hover:border-brand group-hover:text-brand">↗</span>
+                </div>
+                <h3 className="mt-5 text-[17px] font-semibold leading-snug text-ink transition-colors group-hover:text-brand">{item.title}</h3>
+                <p className="mt-3 text-[13px] leading-[1.9] text-ink-2">{item.desc}</p>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {item.tags.map((tag) => (
+                    <span key={tag} className="rounded-full bg-soft px-2.5 py-1 text-[11px] text-ink-3">{tag}</span>
+                  ))}
+                </div>
+                <span className="mt-auto pt-5 text-[12.5px] font-medium text-brand">{item.link} <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span></span>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-5 flex flex-col items-start justify-between gap-3 rounded-xs border border-brand/15 bg-brand-tint px-5 py-4 text-[13px] leading-[1.8] text-ink-2 sm:flex-row sm:items-center">
+            <p>工程条件差异较大，页面场景仅供初步归类。涉及设计选型时，请以设计文件和现行标准为准。</p>
+            <Link href="/service/" className="shrink-0 font-medium text-brand hover:underline">查看服务支持 →</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section border-y border-line bg-soft">
         <div className="container-x">
           <SectionHeading
             num="04"
-            eyebrow="工厂与装备"
-            title="看得见的产线，才谈得上稳定的批次"
-            desc="从挤出、定型、冷却到牵引切割与在线测厚，关键工序都有设备与记录支撑。"
-            moreHref="/technology/"
-            moreLabel="技术与研发"
-          />
-          <div className="grid gap-4 md:grid-cols-3">
-            {[
-              { label: "挤出生产线实拍位", t: "管材挤出线", d: "PE / PVC-U / PP-R 分线生产，螺杆与机头按材质与口径配置。" },
-              { label: "成品仓储实拍位", t: "成品仓储与定尺", d: "直管 6/9/12m、盘管 100/200m，常备口径随时发运。" },
-              { label: "检测实验室实拍位", t: "检测与试验", d: "静液压、环刚度、落锤冲击、拉伸屈服强度按标准组织检验。" },
-            ].map((it) => (
-              <div key={it.t} className="group">
-                <MediaFrame ratio="4/3" alt={it.t} label={it.label} hint="横构图 1600×1200 以上，避免逆光" />
-                <p className="mt-4 text-[15px] font-semibold text-ink transition-colors group-hover:text-brand">{it.t}</p>
-                <p className="mt-1.5 text-[13px] leading-[1.85] text-ink-2">{it.d}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-line pt-6">
-            <span className="mr-2 text-[12px] text-ink-3">主要装备</span>
-            {["挤出机", "真空定型箱", "喷淋冷却", "牵引机", "自动切割", "在线测厚", "静液压试验机", "环刚度试验机"].map((e) => (
-              <span key={e} className="tag">
-                {e}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-
-      {/* 结构剖面 */}
-      <section className="section relative overflow-hidden border-y border-line bg-soft">
-        <div className="container-x relative">
-          <span className="sec-num hidden md:block" aria-hidden="true">03</span>
-          <div className="mb-8 max-w-2xl md:mb-10">
-            <p className="eyebrow">结构决定性能</p>
-            <h2 className="h2 mt-2 text-ink">双壁波纹管，差别都在管壁里</h2>
-            <p className="mt-3 text-[14px] leading-[1.9] text-ink-2">
-              三段结构各司其职：外层波纹扛外压，中空层减重省料，内层光滑降阻力。悬停可单独查看。
-            </p>
-          </div>
-          <WallSection />
-        </div>
-      </section>
-
-      {/* 交付流程 + 检测与标准 */}
-      <section className="relative overflow-hidden border-y border-line bg-white">
-        <div className="absolute inset-0 paper-grid opacity-70" />
-        <div className="container-x relative py-16 md:py-20">
-          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
-              <p className="eyebrow">交付方式</p>
-              <h2 className="h2 mt-2 text-ink">从一通电话到车进场，五步走完</h2>
-            </div>
-            <p className="max-w-sm text-[13px] leading-[1.9] text-ink-2">
-              常规口径常备库存，非常规规格按订单排产；每一步由销售工程师对接，节点进度提前告知。
-            </p>
-          </div>
-
-          <ol className="mt-10 grid gap-px overflow-hidden rounded-xs border border-line bg-line md:grid-cols-5">
-            {flow.map((f, i) => (
-              <li
-                key={f.t}
-                className={`flow-arrow relative bg-white p-6 transition-colors hover:bg-brand-tint/40 ${i === flow.length - 1 ? "md:[&::after]:hidden" : ""}`}
-              >
-                <span className="num text-[12px] font-semibold tracking-wider text-brand">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <p className="mt-3 text-[15px] font-semibold text-ink">{f.t}</p>
-                <p className="mt-2 pr-4 text-[12.5px] leading-[1.8] text-ink-2">{f.d}</p>
-              </li>
-            ))}
-          </ol>
-
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-6 text-[12px] text-ink-3">
-            <span className="text-[12px] font-medium text-ink-2">检验项目</span>
-            {["静液压", "环刚度", "落锤冲击", "拉伸屈服", "氧化诱导期", "炭黑含量"].map((k) => (
-              <span key={k} className="inline-flex items-center gap-1.5">
-                <span aria-hidden className="h-1 w-1 rounded-full bg-brand/60" />
-                {k}
-              </span>
-            ))}
-            <span className="num ml-auto hidden text-[11px] tracking-wide text-ink-3 md:block">
-              GB/T 13663.2 · GB/T 19472.1 · GB/T 10002.1 · CJ/T 233 · DL/T 802.7
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* 解决方案 */}
-      <section className="band-dark relative overflow-hidden">
-        <div className="absolute inset-0 hero-grid opacity-30" />
-        <div className="container-x relative section">
-          <SectionHeading
-            num="05"
-            eyebrow="解决方案"
-            title="从工程场景出发，配一整套管"
-            desc="我们按项目类型给出成套管材配置：主干、支管、检查井与配套件，避免不同标段各买各的。"
-            moreHref="/solutions/"
-            moreLabel="全部解决方案"
-            light
-          />
-          <div className="grid gap-4 md:grid-cols-3">
-            {solutions.map((s, i) => (
-              <Link
-                key={s.slug}
-                href={`/solutions/${s.slug}/`}
-                className="group relative overflow-hidden rounded-xs border border-white/10 bg-white/[0.04] p-6 transition-all hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.08]"
-              >
-                <div className="flex items-start justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xs bg-white/10 text-[#8FC0E8]">
-                    <span className="stat-k text-[13px] font-semibold">{String(i + 1).padStart(2, "0")}</span>
-                  </span>
-                  <span className="text-[11px] uppercase tracking-[0.16em] text-white/30">{s.en}</span>
-                </div>
-                <h3 className="mt-5 text-[17px] font-semibold text-white">{s.name}</h3>
-                <p className="mt-2.5 line-clamp-3 text-[13px] leading-[1.85] text-white/55">{s.summary}</p>
-                <span className="mt-5 inline-flex items-center gap-1 text-[13px] text-[#8FC0E8]">
-                  了解方案 <span className="transition-transform group-hover:translate-x-1">→</span>
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 工程案例 */}
-      <section className="section border-b border-line bg-soft">
-        <div className="container-x">
-          <SectionHeading
-            num="06"
             eyebrow="工程案例"
-            title="项目现场是最好的说明书"
-            desc="下列项目由本公司实际供货，项目名称、管材规格与用量取自购销/采购合同；合同编号与金额不在网站披露。"
+            title="从实际项目，看产品如何进入现场"
+            desc="记录项目地点、供货内容与现场影像，作为类似工程的参考。项目具体范围与要求以实际合同为准。"
             moreHref="/cases/"
-            moreLabel="更多案例"
+            moreLabel="查看全部案例"
           />
-          <div className="grid gap-4 md:grid-cols-3">
-            {cases.slice(0, 3).map((c) => (
-              <CaseCard key={c.slug} item={c} />
+          <div className="grid gap-5 md:grid-cols-3">
+            {cases.slice(0, 3).map((item) => (
+              <CaseCard key={item.slug} item={item} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* 品质与标准 */}
       <section className="section">
-        <div className="container-x grid gap-12 md:grid-cols-12 md:gap-16">
-          <div className="md:col-span-5">
-            <p className="eyebrow">品质与研发</p>
-            <h2 className="h2 mt-3 text-ink">从原料牌号到出厂报告，每个环节都留得下记录</h2>
-            <p className="mt-5 text-[14px] leading-[1.95] text-ink-2">
-              公司按 GB/T 19001 建立质量管理体系，关键工序设置质量控制点。
-              对客户而言，这意味着同一批次的壁厚偏差、环刚度与静液压性能是稳定可预期的。
+        <div className="container-x grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <p className="eyebrow">选型指南</p>
+            <h2 className="h2 mt-2 text-ink">把采购沟通的功课，做在前面</h2>
+            <p className="mt-4 max-w-md text-[14px] leading-[1.9] text-ink-2">
+              读标准、看工况、核对到货文件。我们不堆砌未经核实的公司动态，只整理能帮助你做判断的选型与采购常识。
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/quality/" className="btn-primary">
-                查看检验项目
-              </Link>
-              <Link href="/technology/" className="btn-outline">
-                技术与研发
-              </Link>
-            </div>
+            <Link href="/news/" className="btn-outline mt-6">查看全部指南</Link>
           </div>
-
-          <div className="md:col-span-7">
-            <div className="grid gap-px overflow-hidden rounded-xs border border-line bg-line sm:grid-cols-2">
-              {quality.map((q, i) => (
-                <div key={q.k} className="bg-white p-6">
-                  <div className="flex items-baseline gap-3">
-                    <span className="stat-k text-[13px] font-semibold text-brand">0{i + 1}</span>
-                    <p className="text-[14px] font-semibold text-ink">{q.k}</p>
+          <div className="md:col-span-8">
+            <div className="border-t border-line">
+              {guides.map((guide, index) => (
+                <Link key={guide.slug} href={`/news/${guide.slug}/`} className="group grid gap-3 border-b border-line py-5 md:grid-cols-12 md:items-start">
+                  <div className="md:col-span-3">
+                    <p className="num text-[12px] tracking-[0.08em] text-ink-3">{String(index + 1).padStart(2, "0")} / {guide.date}</p>
+                    <p className="mt-2 inline-flex rounded-full bg-brand-tint px-2.5 py-1 text-[11px] font-medium text-brand">{guide.category}</p>
                   </div>
-                  <p className="mt-2 text-[13px] leading-[1.85] text-ink-2">{q.v}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-              <span className="mr-1 text-[12px] text-ink-3">执行标准</span>
-              {standardList.slice(0, 8).map((s) => (
-                <span key={s} className="tag-brand">
-                  {s}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 新闻 */}
-      <section className="section border-t border-line bg-soft">
-        <div className="container-x">
-          <SectionHeading num="07" eyebrow="新闻资讯" title="公司与行业动态" moreHref="/news/" moreLabel="全部资讯" />
-          <ul className="divide-y divide-line border-y border-line">
-            {newsSorted.slice(0, 4).map((n) => (
-              <li key={n.slug}>
-                <Link href={`/news/${n.slug}/`} className="group flex flex-col gap-2 py-5 md:flex-row md:items-center md:gap-8">
-                  <span className="stat-k shrink-0 text-[13px] text-ink-3 md:w-28">{n.date}</span>
-                  <span className="tag-brand shrink-0">{n.category}</span>
-                  <span className="text-[15px] text-ink transition-colors group-hover:text-brand">{n.title}</span>
-                  <span className="ml-auto hidden shrink-0 text-[13px] text-ink-3 transition-transform group-hover:translate-x-1 md:block">→</span>
+                  <div className="md:col-span-9">
+                    <h3 className="text-[16px] font-semibold leading-[1.65] text-ink transition-colors group-hover:text-brand">{guide.title}</h3>
+                    <p className="mt-1.5 line-clamp-2 text-[13px] leading-[1.85] text-ink-2">{guide.summary}</p>
+                    <span className="mt-2 inline-flex items-center gap-1 text-[12.5px] font-medium text-brand">阅读全文 <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span></span>
+                  </div>
                 </Link>
-              </li>
-            ))}
-          </ul>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="relative overflow-hidden bg-accent">
-        <div className="absolute inset-0 hero-grid opacity-20" />
-        <div className="container-x relative flex flex-col items-start justify-between gap-6 py-12 md:flex-row md:items-center md:py-14">
-          <div>
-            <h2 className="text-[24px] font-bold text-white md:text-[30px]">需要报价或选型支持？</h2>
-            <p className="mt-2 text-[14px] text-white/80">告诉我们口径、压力等级与用量，1 个工作小时内给出报价与供货周期。</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <a href={`tel:${site.phone}`} className="stat-k flex items-center gap-2 text-[22px] font-bold text-white">
-              <span className="text-[15px] font-normal text-white/70">销售热线</span>
-              {site.phoneDisplay}
-            </a>
-            <Link href="/contact/" className="btn bg-white px-7 text-accent hover:bg-white/90">
-              在线询价
-              <span aria-hidden>→</span>
-            </Link>
+      <section className="overflow-hidden bg-brand-dark">
+        <div className="container-x relative">
+          <div className="relative overflow-hidden rounded-t-none border-x border-t border-white/10 bg-[linear-gradient(120deg,#0b3557_0%,#12507f_60%,#174b74_100%)] px-6 py-10 text-white md:px-10 md:py-12">
+            <div aria-hidden className="absolute inset-0 hero-grid opacity-30" />
+            <div aria-hidden className="absolute -right-10 -top-16 h-64 w-64 rounded-full bg-accent/25 blur-3xl" />
+            <div className="relative flex flex-col gap-7 md:flex-row md:items-center md:justify-between">
+              <div className="max-w-2xl">
+                <p className="text-[11px] uppercase tracking-[0.2em] text-white/45">START WITH YOUR CONDITIONS</p>
+                <h2 className="mt-3 text-[25px] font-semibold leading-tight tracking-tight md:text-[34px]">把已知的工况发来，<br className="hidden sm:block" />我们把下一步说明白。</h2>
+                <p className="mt-3 text-[13.5px] leading-[1.9] text-white/65">不确定型号也没关系。带上用途、口径、数量与到货地，先从能确认的信息开始。</p>
+              </div>
+              <div className="flex shrink-0 flex-wrap gap-3">
+                <Link href="/contact/" className="btn-accent px-6">整理询价需求</Link>
+                <a href={`tel:${site.phone}`} className="btn-white px-6">致电 {site.phoneDisplay}</a>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingBar from "@/components/FloatingBar";
 import PageTransition from "@/components/PageTransition";
+import SkipLink from "@/components/SkipLink";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -38,8 +39,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="zh-CN">
       <body id="top">
+        <SkipLink />
         <Header />
-        <main>
+        <main id="main-content" tabIndex={-1} className="outline-none">
           <PageTransition>{children}</PageTransition>
         </main>
         <Footer />

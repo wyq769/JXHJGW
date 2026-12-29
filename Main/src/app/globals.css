@@ -55,6 +55,9 @@ body {
   .btn-primary {
     @apply btn bg-brand text-white hover:bg-brand-dark;
   }
+  .btn-white {
+    @apply btn bg-white text-brand-dark hover:bg-[#eaf0f6];
+  }
   .btn-outline {
     @apply btn border border-line bg-white text-ink hover:border-brand hover:text-brand;
   }
@@ -149,7 +152,7 @@ body {
   transform: scale(1.05);
 }
 
-/* 没有实拍图时的工业纹理占位，比纯灰块更像"设计过的位置" */
+/* 没有外部图片时的工业纹理资料示意底图 */
 .media-ph {
   background-color: #e3e9f1;
   background-image: repeating-linear-gradient(

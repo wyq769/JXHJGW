@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import SpecBrowser from "@/components/SpecBrowser";
@@ -63,7 +63,7 @@ export default function SpecsPage() {
       <section className="border-t border-line bg-soft">
         <div className="container-x flex flex-wrap items-center justify-between gap-4 py-8">
           <p className="text-[13px] leading-[1.8] text-ink-2">
-            没找到需要的口径？把工程条件（管径、压力、埋深或敷设方式）发给我们，1 个工作小时内给出选型与报价。
+            没找到覆盖所需口径的在列产品？把用途、管径、压力或埋深、连接方式与数量发给我们，我们可以先协助核对下一步需要确认的条件。
           </p>
           <div className="flex gap-3">
             <Link href="/contact/" className="btn btn-accent">获取报价 →</Link>

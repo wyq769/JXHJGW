@@ -94,9 +94,9 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
                 <div className="mb-3 flex items-center justify-between gap-3 px-1">
                   <span className="inline-flex items-center gap-2 text-[12px] font-medium text-brand">
                     <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand/60" />
-                    实拍整理中
+                    资料示意
                   </span>
-                  <span className="text-[11px] text-ink-3">{sec ? "结构示意图" : "产品示意"}</span>
+                  <span className="text-[11px] text-ink-3">{sec ? "结构示意" : "产品示意"}</span>
                 </div>
                 {sec ? (
                   <PipeSection dn={sec.dn} en={sec.en} sdr={sec.sdr} pn={sec.pn} className="w-full" />
@@ -203,8 +203,9 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
             <p className="eyebrow">INQUIRY</p>
             <h2 className="h2 mt-2 text-ink">询价与技术支持</h2>
             <p className="mt-4 text-[14px] leading-[1.9] text-ink-2">
-              填写需求后，销售工程师通常在 1 个工作小时内回复，包含单价、供货周期与运输方式。
-              如需现场技术交底，请在留言中说明项目地点。
+              填写需求后，如已接入在线接收会直接提交；未接入时会生成可复制的询价单。
+              价格、供货周期与运输方式以双方实际确认及合同约定为准。
+              如需技术沟通，请在留言中说明项目地点与工况。
             </p>
             <ul className="mt-6 space-y-3 text-[13px] text-ink-2">
               <li className="flex items-center gap-2">

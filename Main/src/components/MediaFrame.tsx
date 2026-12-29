@@ -11,12 +11,12 @@ const ratioClass: Record<string, string> = {
 };
 
 type Props = {
-  /** 实拍图地址；为空时渲染带纹理的占位框，避免页面出现空白破图 */
+  /** 图片地址；为空时渲染带纹理的资料示意底图，避免页面出现空白破图 */
   src?: string;
   alt: string;
-  /** 占位时的说明文字，例如「厂区实拍位」 */
+  /** 未提供图片时的说明文字 */
   label?: string;
-  /** 占位时的第二行提示（拍摄建议） */
+  /** 未提供图片时的补充说明 */
   hint?: string;
   /** 宽高比；不传则由外部容器控制尺寸 */
   ratio?: keyof typeof ratioClass | string;
@@ -28,7 +28,7 @@ type Props = {
 export default function MediaFrame({
   src,
   alt,
-  label = "实拍位 · 待上传",
+  label = "资料示意",
   hint,
   ratio,
   className = "",

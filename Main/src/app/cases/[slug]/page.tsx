@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -91,14 +91,21 @@ export default async function CaseDetail({ params }: { params: Promise<{ slug: s
                 ))}
               </div>
             ) : (
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                <MediaFrame alt="项目现场" label="项目现场实拍位" hint="施工/敷设阶段照片" ratio="4/3" />
-                <MediaFrame alt="竣工实拍位" label="竣工实拍位" hint="完工后的检查井/管网照片" ratio="4/3" />
+              <div className="relative mt-4 overflow-hidden rounded-xs border border-line bg-soft p-8">
+                <div aria-hidden className="absolute inset-0 paper-grid opacity-50" />
+                <div className="relative flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.18em] text-brand/65">PROJECT FILE</p>
+                    <p className="mt-2 text-[15px] font-semibold text-ink">本项目的供货内容与阶段信息以上方记录为准</p>
+                    <p className="mt-1 text-[12.5px] leading-[1.85] text-ink-2">如需进一步的现场影像或技术资料，可在询价时说明用途并按授权范围核对。</p>
+                  </div>
+                  <Link href="/contact/" className="btn-outline shrink-0">咨询类似项目</Link>
+                </div>
               </div>
             )}
 
             <p className="mt-8 rounded-xs bg-soft p-4 text-[12px] leading-relaxed text-ink-3">
-              说明：项目名称、管材规格与用量取自双方签订的购销/采购合同；合同编号、单价与合同金额不在网站披露。页面配图为本公司管道施工现场实拍。
+              说明：项目名称、管材规格与用量按项目供货记录整理；合同编号、单价与合同金额不在网站披露。页面配图用于工程项目场景说明，具体范围以合同为准。
             </p>
           </div>
           <aside className="md:col-span-4">

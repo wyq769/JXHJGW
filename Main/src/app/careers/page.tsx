@@ -115,10 +115,9 @@ export default function CareersPage() {
               <div className="mt-6 border-t border-line pt-4 text-[12.5px] leading-[1.9] text-ink-2">
                 <p>投递方式：</p>
                 <p className="mt-1">
-                  电话/微信 <span className="num font-semibold text-ink">{site.phoneDisplay}</span>
+                  电话 <span className="num font-semibold text-ink">{site.phoneDisplay}</span>
                 </p>
-                <p>邮箱 {site.email}</p>
-                <p className="mt-2 text-ink-3">请注明应聘岗位，附简历或工作经历简述。</p>
+                <p>请在通话时说明应聘岗位，后续按实际沟通方式提供简历或工作经历简述。</p>
               </div>
               <Link href="/contact/" className="btn-primary mt-5 w-full justify-center">
                 联系我们

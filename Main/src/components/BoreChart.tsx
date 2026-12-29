@@ -77,7 +77,7 @@ export default function BoreChart() {
         <p className="eyebrow">当前口径</p>
         <p className="num mt-2 text-[34px] font-bold leading-none text-brand-dark">DN{active}</p>
         <p className="mt-1.5 text-[12.5px] text-ink-2">
-          {list.length > 0 ? `${list.length} 款常规产品覆盖` : "暂无常规口径，可订制"}
+          {list.length > 0 ? `${list.length} 款在列产品覆盖` : "暂无在列产品覆盖，可致电核对其他规格"}
         </p>
         <ul className="mt-4 space-y-2 border-t border-line pt-3">
           {top.map((p) => (

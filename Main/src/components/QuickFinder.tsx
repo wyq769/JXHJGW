@@ -21,7 +21,7 @@ export default function QuickFinder() {
   const catName = categories.find((c) => c.slug === cat)?.name.replace("系列", "").replace("检查井与配套", "检查井") ?? "";
 
   return (
-    <div className="rounded-xs border border-line bg-white p-5 shadow-[0_18px_50px_-30px_rgba(17,24,39,0.3)] md:p-7">
+    <div className="bg-white p-5 md:p-7">
       <div className="grid gap-4 md:grid-cols-12 md:items-end">
         <div className="md:col-span-5">
           <span className="mb-2 block text-[13px] text-ink-2">1. 选择工程用途</span>
@@ -61,7 +61,7 @@ export default function QuickFinder() {
             </b>
             <span className="text-[12.5px] text-ink-2">
               {matched.length === 0
-                ? "未匹配到常备口径"
+                ? "暂无覆盖该口径的产品"
                 : dn
                   ? `款可覆盖 DN${dn}`
                   : `款${catName}产品`}
@@ -117,7 +117,7 @@ export default function QuickFinder() {
       ) : (
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xs border border-dashed border-line bg-soft px-4 py-3">
           <span className="text-[13px] text-ink-2">
-            该用途下没有覆盖 DN{dn} 的常备产品，可放宽口径或直接电话选型。
+            当前系列暂无覆盖 DN{dn} 的在列产品，可更换用途、放宽口径，或直接致电核对其他规格。
           </span>
           <Link href="/contact/" className="text-[13px] text-brand hover:underline">
             联系我们选型 →

@@ -1,7 +1,8 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import type { CaseItem } from "@/content/cases";
 import { getSolution } from "@/content/solutions";
 import MediaFrame from "@/components/MediaFrame";
+import PipeRing from "@/components/PipeRing";
 
 export default function CaseCard({ item }: { item: CaseItem }) {
   const hasCover = Boolean(item.cover && item.cover.startsWith("/"));
@@ -11,17 +12,22 @@ export default function CaseCard({ item }: { item: CaseItem }) {
     <Link href={`/cases/${item.slug}/`} className="card card-hover group flex flex-col overflow-hidden">
       <div className="relative h-[182px] overflow-hidden bg-brand-dark">
         <div className="absolute inset-0">
-          <MediaFrame src={hasCover ? item.cover : undefined} alt={item.title} className="h-full w-full" />
+          {hasCover ? (
+            <MediaFrame src={item.cover} alt={item.title} className="h-full w-full" />
+          ) : (
+            <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#0b3557]">
+              <div className="absolute inset-0 hero-grid opacity-40" />
+              <PipeRing color="#8FC0E8" size={132} />
+            </div>
+          )}
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#062338] via-[#062338]/78 to-[#062338]/12" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#062338] via-[#062338]/65 to-[#062338]/8" />
         <div className="absolute inset-0 z-10 flex flex-col justify-between p-5">
           <div className="flex items-center justify-between">
-            <span className="stat-k text-[12px] text-white/70">{item.year}</span>
-            {!hasCover && (
-              <span className="rounded-xs border border-white/25 px-2 py-[2px] text-[10px] tracking-wide text-white/55">
-                实拍位
-              </span>
-            )}
+            <span className="stat-k rounded-full bg-[#062338]/55 px-2.5 py-1 text-[11px] text-white/90 backdrop-blur-sm">{item.year}</span>
+            <span className="rounded-full border border-white/20 bg-[#062338]/55 px-2.5 py-1 text-[10px] tracking-wide text-white/85 backdrop-blur-sm">
+              项目档案
+            </span>
           </div>
           <div>
             <p className="text-[11px] tracking-widest text-white/55">{sol?.name ?? ""}</p>

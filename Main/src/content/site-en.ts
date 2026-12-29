@@ -1,9 +1,7 @@
-﻿export const navEn: { label: string; href: string; children?: { label: string; href: string }[] }[] = [
+export const navEn: { label: string; href: string; children?: { label: string; href: string }[] }[] = [
   { label: "Home", href: "/en/" },
   { label: "Products", href: "/en/products/" },
-  { label: "Solutions", href: "/en/solutions/" },
   { label: "Projects", href: "/en/cases/" },
-  { label: "Quality", href: "/en/quality/" },
   { label: "About", href: "/en/about/" },
   { label: "Contact", href: "/en/contact/" },
 ];

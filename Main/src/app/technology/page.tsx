@@ -4,43 +4,58 @@ import Breadcrumb from "@/components/Breadcrumb";
 import PipeSection from "@/components/PipeSection";
 
 export const metadata: Metadata = {
-  title: "技术与研发 · 配方工艺 / 结构壁设计 / 连接技术",
-  description: "江西惠洁管业的技术方向：原料配方与工艺参数、结构壁管型设计、热熔与电熔连接工艺、以及面向工程的选型计算支持。",
+  title: "选型技术要点 · 使用条件 / 压力壁厚 / 环刚度 / 连接",
+  description: "工程塑料管道选型时建议核对的技术要点：使用条件、压力与壁厚、结构壁与环刚度、连接与验收资料。江西惠洁管业官网技术资料说明。",
 };
 
 const directions = [
-  { t: "原料与配方", d: "按产品用途匹配 PE100/PE80、PVC-U、PP-R、MPP 等专用料，控制炭黑含量与抗氧剂体系，兼顾耐候与卫生性能。" },
-  { t: "挤出工艺", d: "通过机筒温度曲线、螺杆转速与牵引速度匹配，控制壁厚均匀性与外径公差，减少批次波动。" },
-  { t: "结构壁设计", d: "双壁波纹与钢带增强结构在同等用料下提升环刚度，按埋深与荷载选择 SN4/SN8/SN12.5/SN16。" },
-  { t: "连接技术", d: "热熔对接、电熔连接、承插密封三类工艺的参数量化与工艺评定，保证接口强度不低于管材本体。" },
+  {
+    t: "先看使用条件",
+    d: "先明确输送介质、温度、工作压力、敷设方式、埋深与地面荷载，再判断适合的管材系列。市政给水、建筑排水、电力护套与燃气等用途，关注点并不相同。",
+  },
+  {
+    t: "压力与壁厚要一起看",
+    d: "公称压力 PN、标准尺寸比 SDR 与壁厚相互关联，并可能随使用温度变化而折减。规格表中的数值是选型起点，最终等级应结合设计文件、产品标准与订货技术协议确定。",
+  },
+  {
+    t: "环刚度要匹配埋地工况",
+    d: "SN 等级用于描述埋地排水结构壁管的环刚度。等级选择与设计荷载、覆土深度、地下水位、回填材料及施工质量都有关，不宜只按“越高越好”简单判断。",
+  },
+  {
+    t: "连接与验收按标准执行",
+    d: "热熔对接、电熔连接、承插密封等工艺，应按对应产品标准、设备与材料工艺要求实施。连接参数、焊工能力与验收方法需按项目要求核对，本页不替代工艺评定或质量保证文件。",
+  },
 ];
 
 const tools = [
-  { k: "选型校核", v: "按设计流量、工作压力与温度折减系数确定 SDR 与壁厚" },
-  { k: "埋深校核", v: "按覆土深度、荷载条件与回填材料确定环刚度等级" },
-  { k: "工艺参数", v: "提供热熔/电熔温度、压力、时间参数表与焊口记录模板" },
-  { k: "资料支持", v: "规格表 CSV、产品说明与标准条文对照，便于投标与报审" },
+  { k: "建议准备的参数", v: "用途、公称口径或外径、压力等级或环刚度、材料、连接方式、数量，以及执行标准或设计要求。" },
+  { k: "建议说明的工况", v: "输送介质与温度、敷设方式、埋深、地下水位、地面荷载、施工条件或其他特殊要求。" },
+  { k: "可先查阅的资料", v: "产品中心的结构说明、规格表与选型指南。规格表仅作资料参考，版本、适用性和交货技术要求以合同约定为准。" },
+  { k: "需由专业方确认的内容", v: "流量计算、水力工况、结构设计与施工方案由具备相应能力的单位确认。我们可协助整理资料与核对需求，但不替代设计单位结论。" },
 ];
 
 export default function TechnologyPage() {
   return (
     <>
-      <Breadcrumb items={[{ label: "品质与研发", href: "/quality/" }, { label: "技术与研发" }]} />
+      <Breadcrumb items={[{ label: "品质与技术", href: "/quality/" }, { label: "选型技术要点" }]} />
       <section className="border-b border-line bg-white">
         <div className="container-x grid gap-10 py-12 md:grid-cols-12 md:py-16">
           <div className="md:col-span-7">
-            <p className="eyebrow">TECHNOLOGY</p>
-            <h1 className="h1 mt-3 text-ink">技术与研发</h1>
+            <p className="eyebrow">TECHNICAL NOTES</p>
+            <h1 className="h1 mt-3 text-ink">选型技术要点</h1>
             <p className="lead mt-5">
-              管材的技术含量集中在三件事：材料选得对不对、壁厚算得准不准、接口做得好不好。
-              我们的研发工作围绕这三点展开，并把结论沉淀成客户可以直接使用的参数表。
+              选对管材，往往不是只对一张口径表。使用条件、压力与壁厚、埋地工况、连接与验收，
+              每一项都需要在报价与设计确认阶段说清楚。
+            </p>
+            <p className="mt-4 max-w-2xl text-[13.5px] leading-[1.9] text-ink-2">
+              以下内容是通用技术信息与资料使用说明，帮助你在询价前梳理需求，不构成研发能力、检测结论或工程质量承诺。
             </p>
           </div>
           <div className="md:col-span-5">
             <div className="rounded-xs border border-line bg-soft p-4">
               <PipeSection dn={400} en={23.5} sdr="SDR17" pn="PN1.0" className="w-full" />
-              <p className="border-t border-line px-2 pt-3 text-[11px] text-ink-3">
-                以 DN400 为例：SDR17 对应壁厚 23.5mm，理论米重约 15.2kg/m
+              <p className="border-t border-line px-2 pt-3 text-[11px] leading-[1.8] text-ink-3">
+                图纸示例：DN400、SDR17 对应理论壁厚约 23.5mm。该示例用于说明规格关系，实际供货技术条件以产品标准和合同为准。
               </p>
             </div>
           </div>
@@ -49,8 +64,8 @@ export default function TechnologyPage() {
 
       <section className="section">
         <div className="container-x">
-          <p className="eyebrow">研发方向</p>
-          <h2 className="h2 mt-2 text-ink">四个持续投入的方向</h2>
+          <p className="eyebrow">选型前建议核对</p>
+          <h2 className="h2 mt-2 text-ink">四个不能跳过的技术问题</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {directions.map((d, i) => (
               <div key={d.t} className="card p-6">
@@ -68,13 +83,13 @@ export default function TechnologyPage() {
       <section className="section border-t border-line bg-soft">
         <div className="container-x grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
-            <p className="eyebrow">技术支持</p>
-            <h2 className="h2 mt-2 text-ink">我们能替你算的部分</h2>
+            <p className="eyebrow">资料与需求清单</p>
+            <h2 className="h2 mt-2 text-ink">把问题带来，先把条件对清楚</h2>
             <p className="mt-4 text-[14px] leading-[1.9] text-ink-2">
-              工程师在选型时最常问的四件事，我们准备了对应的计算与资料支持。
+              一份清楚的工况说明，比只报一个口径更有助于核对。我们准备了对应的资料入口与询价清单，方便你逐项确认。
             </p>
             <Link href="/contact/" className="btn-primary mt-6">
-              提交技术需求
+              提交选型需求
             </Link>
           </div>
           <div className="md:col-span-8">
@@ -87,7 +102,7 @@ export default function TechnologyPage() {
               ))}
             </div>
             <p className="mt-4 text-[12px] leading-relaxed text-ink-3">
-              说明：以上为技术服务范围说明，具体计算结论需以设计单位出具的设计文件为准。
+              说明：本页为通用技术资料整理，不替代产品标准、设计文件、检测报告或双方合同。具体技术要求以对应产品标准、设计单位出具的设计文件及订货技术协议为准。
             </p>
           </div>
         </div>

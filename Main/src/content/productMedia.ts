@@ -12,8 +12,8 @@ export type ProductPhoto = {
  * 产品实物资料图。
  *
  * 这里只收录能够对应到现有 18 款产品、且已确认可用于官网的图片；
- * 未收录的产品由页面显示“实拍整理中”，不使用相近型号或场景图替代。
- * 后续补充实拍时，只需为对应 slug 增加图片条目，不需改动页面结构。
+ * 未收录外观图的产品由页面显示结构示意，不使用相近型号或场景图替代。
+ * 后续补充经确认的图片时，只需为对应 slug 增加图片条目，不需改动页面结构。
  */
 export const productPhotos: Partial<Record<string, ProductPhoto[]>> = {
   "pe-water-pipe": [
