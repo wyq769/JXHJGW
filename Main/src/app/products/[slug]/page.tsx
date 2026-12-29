@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumb from "@/components/Breadcrumb";
-import PipeSection from "@/components/PipeSection";
-import PipeRing from "@/components/PipeRing";
 import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
 import SpecExplorer from "@/components/SpecExplorer";
@@ -87,41 +85,13 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
           </div>
 
           <div className={photos.length ? "md:col-span-6" : "md:col-span-5"}>
-            {photos.length > 0 ? (
-              <ProductGallery photos={photos} productName={p.name} priority />
-            ) : (
-              <div className="rounded-xs border border-line bg-soft p-4">
-                <div className="mb-3 flex items-center justify-between gap-3 px-1">
-                  <span className="inline-flex items-center gap-2 text-[12px] font-medium text-brand">
-                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand/60" />
-                    资料示意
-                  </span>
-                  <span className="text-[11px] text-ink-3">{sec ? "结构示意" : "产品示意"}</span>
-                </div>
-                {sec ? (
-                  <PipeSection dn={sec.dn} en={sec.en} sdr={sec.sdr} pn={sec.pn} className="w-full" />
-                ) : (
-                  <div className="flex min-h-[300px] flex-col items-center justify-center gap-3 px-6 text-center">
-                    <PipeRing color="#12507F" size={96} />
-                    <p className="text-[13px] leading-[1.9] text-ink-2">
-                      具体规格与配置以
-                      <a href="#spec" className="mx-1 text-brand hover:underline">
-                        规格参数表
-                      </a>
-                      为准，选型可致电销售工程师。
-                    </p>
-                  </div>
-                )}
-                <div className="flex items-center justify-between border-t border-line px-2 pt-3 text-[11px] text-ink-3">
-                  <span>
-                    {sec ? `示例规格：DN${sec.dn} · ${sec.sdr} · ${sec.pn}` : `共 ${p.spec.rows.length} 种常规规格`}
-                  </span>
-                  <a href="#spec" className="text-brand hover:underline">
-                    全部规格 →
-                  </a>
-                </div>
-              </div>
-            )}
+            <ProductGallery
+              photos={photos}
+              productName={p.name}
+              priority
+              section={sec}
+              specCount={p.spec.rows.length}
+            />
           </div>
         </div>
       </section>
