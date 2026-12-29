@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import PipeRing from "@/components/PipeRing";
 import PipeSection from "@/components/PipeSection";
+import ProductSchematic from "@/components/ProductSchematic";
 import type { ProductPhoto } from "@/content/productMedia";
 
 type ProductSectionSpec = {
@@ -15,12 +15,14 @@ type ProductSectionSpec = {
 
 export default function ProductGallery({
   photos,
+  slug,
   productName,
   priority = false,
   section,
   specCount,
 }: {
   photos: ProductPhoto[];
+  slug: string;
   productName: string;
   priority?: boolean;
   section?: ProductSectionSpec;
@@ -56,7 +58,7 @@ export default function ProductGallery({
         )}
       </div>
 
-      {section ? (
+      {section && slug !== "seven-hole-pipe" ? (
         <div className="flex min-h-0 flex-1 items-center justify-center px-2">
           <PipeSection
             dn={section.dn}
@@ -67,15 +69,8 @@ export default function ProductGallery({
           />
         </div>
       ) : (
-        <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
-          <PipeRing color="#12507F" size={96} />
-          <p className="text-[13px] leading-[1.9] text-ink-2">
-            具体规格与配置以
-            <a href="#spec" tabIndex={revealed ? -1 : undefined} className="mx-1 text-brand hover:underline">
-              规格参数表
-            </a>
-            为准，选型可致电销售工程师。
-          </p>
+        <div className="flex min-h-0 flex-1 items-center justify-center px-1">
+          <ProductSchematic slug={slug} className="h-full max-h-[260px] w-full" />
         </div>
       )}
 

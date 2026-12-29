@@ -5,7 +5,7 @@ import { products } from "@/content/products";
 import { getProductPhotos } from "@/content/productMedia";
 import { seriesEn, productEn } from "@/content/site-en";
 import { materialColor } from "@/content/site";
-import PipeRing from "@/components/PipeRing";
+import ProductSchematic from "@/components/ProductSchematic";
 
 export const metadata: Metadata = {
   title: { absolute: "Products | Huijie Pipe Industry" },
@@ -94,16 +94,24 @@ export default function EnProducts() {
                       <span aria-hidden className="absolute inset-x-0 top-0 z-10 h-[3px]" style={{ background: color }} />
                       <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-soft">
                         <div
-                          className="absolute inset-0 flex flex-col items-center justify-center gap-2.5"
-                          style={{ background: `radial-gradient(circle at 50% 42%, ${color}1f, transparent 60%)` }}
+                          className="absolute inset-0"
+                          style={{ background: `radial-gradient(circle at 50% 42%, ${color}1f, transparent 64%)` }}
                         >
-                          <PipeRing color={color} size={78} />
-                          <span className="rounded-full border border-brand/15 bg-white/90 px-3 py-1 text-[12px] font-medium text-brand shadow-sm">
-                            Schematic illustration
-                          </span>
-                          <span className="text-[11px] text-ink-3">
-                            {photo ? "Hover or tap to view photo" : "Refer to specifications"}
-                          </span>
+                          <div className="pointer-events-none absolute inset-x-2 bottom-[56px] top-3 flex items-center justify-center">
+                            <ProductSchematic
+                              slug={p.slug}
+                              compact
+                              className="h-full w-full drop-shadow-[0_5px_8px_rgba(11,53,87,0.08)]"
+                            />
+                          </div>
+                          <div className="absolute inset-x-0 bottom-2 flex flex-col items-center gap-1.5">
+                            <span className="rounded-full border border-brand/15 bg-white/90 px-3 py-1 text-[11px] font-medium text-brand shadow-sm">
+                              Schematic illustration
+                            </span>
+                            <span className="text-[11px] text-ink-3">
+                              {photo ? "Hover or tap to view photo" : "Refer to specifications"}
+                            </span>
+                          </div>
                         </div>
                         {photo && (
                           <div

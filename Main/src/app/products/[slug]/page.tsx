@@ -87,6 +87,7 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
           <div className={photos.length ? "md:col-span-6" : "md:col-span-5"}>
             <ProductGallery
               photos={photos}
+              slug={p.slug}
               productName={p.name}
               priority
               section={sec}

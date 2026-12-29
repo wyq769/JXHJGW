@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getCategory, type Product } from "@/content/products";
 import { getProductPhotos } from "@/content/productMedia";
 import { materialColor } from "@/content/site";
-import PipeRing from "./PipeRing";
+import ProductSchematic from "./ProductSchematic";
 
 export default function ProductCard({
   p,
@@ -35,23 +35,27 @@ export default function ProductCard({
           />
         ) : (
           <div
-            className="absolute inset-0 flex flex-col items-center justify-center gap-2.5"
-            style={{ background: `radial-gradient(circle at 50% 42%, ${color}1f, transparent 60%)` }}
+            className="absolute inset-0"
+            style={{ background: `radial-gradient(circle at 50% 42%, ${color}1f, transparent 64%)` }}
           >
-            <PipeRing color={color} size={78} />
-            <span className="rounded-full border border-brand/15 bg-white/90 px-3 py-1 text-[12px] font-medium text-brand shadow-sm">
-              结构示意
-            </span>
-            <span className="text-[11px] text-ink-3">
-              {revealPhotoOnHover && photo ? (
-                <>
-                  <span className="hidden md:inline">移入查看实物图</span>
-                  <span className="md:hidden">点按进入详情查看实物图</span>
-                </>
-              ) : (
-                "外观以实物样品为准"
-              )}
-            </span>
+            <div className="pointer-events-none absolute inset-x-2 bottom-[56px] top-3 flex items-center justify-center">
+              <ProductSchematic slug={p.slug} compact className="h-full w-full drop-shadow-[0_5px_8px_rgba(11,53,87,0.08)]" />
+            </div>
+            <div className="absolute inset-x-0 bottom-2 flex flex-col items-center gap-1.5">
+              <span className="rounded-full border border-brand/15 bg-white/90 px-3 py-1 text-[12px] font-medium text-brand shadow-sm">
+                结构示意
+              </span>
+              <span className="text-[11px] text-ink-3">
+                {revealPhotoOnHover && photo ? (
+                  <>
+                    <span className="hidden md:inline">移入查看实物图</span>
+                    <span className="md:hidden">点按进入详情查看实物图</span>
+                  </>
+                ) : (
+                  "外观以实物样品为准"
+                )}
+              </span>
+            </div>
           </div>
         )}
 
