@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AboutShowcase from "@/components/AboutShowcase";
 import Breadcrumb from "@/components/Breadcrumb";
-import MediaFrame from "@/components/MediaFrame";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -99,11 +99,18 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-white py-10 md:py-14">
-        <div className="container-x grid gap-4 sm:grid-cols-3">
-          <MediaFrame alt="惠洁管业厂区全景" label="厂区全景实拍位" hint="横构图 1600×1200 以上" ratio="4/3" />
-          <MediaFrame alt="惠洁管业挤出车间" label="挤出车间实拍位" hint="横构图 1600×1200" ratio="4/3" />
-          <MediaFrame alt="惠洁管业实验室" label="实验室 / 检测实拍位" hint="横构图 1600×1200" ratio="4/3" />
+      <section className="border-t border-line bg-white py-12 md:py-16">
+        <div className="container-x">
+          <div className="mb-7 flex flex-col gap-3 md:mb-9 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="eyebrow">厂区与车间</p>
+              <h2 className="mt-2 text-[26px] font-bold tracking-tight text-ink md:text-[34px]">走进惠洁</h2>
+            </div>
+            <p className="max-w-md text-[13px] leading-[1.8] text-ink-2 md:text-right">
+              点击模块查看大图与场景说明；实拍资料将在补充后陆续更新。
+            </p>
+          </div>
+          <AboutShowcase />
         </div>
       </section>
 
