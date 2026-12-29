@@ -5,10 +5,17 @@ import { getProductPhotos } from "@/content/productMedia";
 import { materialColor } from "@/content/site";
 import PipeRing from "./PipeRing";
 
-export default function ProductCard({ p }: { p: Product }) {
+export default function ProductCard({
+  p,
+  revealPhotoOnHover = false,
+}: {
+  p: Product;
+  revealPhotoOnHover?: boolean;
+}) {
   const color = materialColor[p.material] ?? "#12507F";
   const category = getCategory(p.category);
   const photo = getProductPhotos(p.slug)[0];
+  const showPhotoByDefault = Boolean(photo) && !revealPhotoOnHover;
 
   return (
     <Link
@@ -18,7 +25,7 @@ export default function ProductCard({ p }: { p: Product }) {
       <span aria-hidden className="absolute inset-x-0 top-0 z-10 h-[3px]" style={{ background: color }} />
 
       <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-soft">
-        {photo ? (
+        {showPhotoByDefault && photo ? (
           <Image
             src={photo.src}
             alt={photo.alt}
@@ -35,15 +42,36 @@ export default function ProductCard({ p }: { p: Product }) {
             <span className="rounded-full border border-brand/15 bg-white/90 px-3 py-1 text-[12px] font-medium text-brand shadow-sm">
               结构示意
             </span>
-            <span className="text-[11px] text-ink-3">外观以实物样品为准</span>
+            <span className="text-[11px] text-ink-3">
+              {revealPhotoOnHover && photo ? (
+                <>
+                  <span className="hidden md:inline">移入查看实物图</span>
+                  <span className="md:hidden">点按进入详情查看实物图</span>
+                </>
+              ) : (
+                "外观以实物样品为准"
+              )}
+            </span>
           </div>
         )}
 
-        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-brand shadow-sm backdrop-blur">
+        {photo && revealPhotoOnHover && (
+          <div
+            aria-hidden
+            className="absolute inset-0 z-[1] overflow-hidden bg-brand-dark opacity-0 translate-x-full transition-[transform,opacity] duration-700 ease-out will-change-transform group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
+          >
+            <Image src={photo.src} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover" />
+            <span className="absolute bottom-3 right-3 z-[2] rounded-full bg-ink/70 px-2.5 py-1 text-[10px] font-medium tracking-wide text-white backdrop-blur">
+              {photo.source}
+            </span>
+          </div>
+        )}
+
+        <span className="absolute left-3 top-3 z-[3] rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-brand shadow-sm backdrop-blur">
           {category?.name ?? "产品"}
         </span>
-        {photo && (
-          <span className="absolute bottom-3 right-3 rounded-full bg-ink/70 px-2.5 py-1 text-[10px] font-medium tracking-wide text-white backdrop-blur">
+        {photo && !revealPhotoOnHover && (
+          <span className="absolute bottom-3 right-3 z-[2] rounded-full bg-ink/70 px-2.5 py-1 text-[10px] font-medium tracking-wide text-white backdrop-blur">
             {photo.source}
           </span>
         )}

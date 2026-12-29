@@ -86,37 +86,45 @@ export default function EnProducts() {
                   const photo = getProductPhotos(p.slug)[0];
                   const color = materialColor[p.material] ?? "#12507F";
                   return (
-                    <article key={p.slug} className="card group relative flex flex-col overflow-hidden">
+                    <article
+                      key={p.slug}
+                      tabIndex={0}
+                      className="card group relative flex flex-col overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand"
+                    >
                       <span aria-hidden className="absolute inset-x-0 top-0 z-10 h-[3px]" style={{ background: color }} />
                       <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-soft">
-                        {photo ? (
-                          <Image
-                            src={photo.src}
-                            alt={photo.alt}
-                            fill
-                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                          />
-                        ) : (
+                        <div
+                          className="absolute inset-0 flex flex-col items-center justify-center gap-2.5"
+                          style={{ background: `radial-gradient(circle at 50% 42%, ${color}1f, transparent 60%)` }}
+                        >
+                          <PipeRing color={color} size={78} />
+                          <span className="rounded-full border border-brand/15 bg-white/90 px-3 py-1 text-[12px] font-medium text-brand shadow-sm">
+                            Schematic illustration
+                          </span>
+                          <span className="text-[11px] text-ink-3">
+                            {photo ? "Hover or tap to view photo" : "Refer to specifications"}
+                          </span>
+                        </div>
+                        {photo && (
                           <div
-                            className="absolute inset-0 flex flex-col items-center justify-center gap-2.5"
-                            style={{ background: `radial-gradient(circle at 50% 42%, ${color}1f, transparent 60%)` }}
+                            aria-hidden
+                            className="absolute inset-0 z-[1] overflow-hidden bg-brand-dark opacity-0 translate-x-full transition-[transform,opacity] duration-700 ease-out will-change-transform group-hover:translate-x-0 group-hover:opacity-100 group-focus:translate-x-0 group-focus:opacity-100 motion-reduce:transition-none"
                           >
-                            <PipeRing color={color} size={78} />
-                            <span className="rounded-full border border-brand/15 bg-white/90 px-3 py-1 text-[12px] font-medium text-brand shadow-sm">
-                              Schematic illustration
+                            <Image
+                              src={photo.src}
+                              alt=""
+                              fill
+                              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                              className="object-cover"
+                            />
+                            <span className="absolute bottom-3 right-3 z-[2] rounded-full bg-ink/70 px-2.5 py-1 text-[10px] font-medium tracking-wide text-white backdrop-blur">
+                              Corporate brochure image
                             </span>
-                            <span className="text-[11px] text-ink-3">Refer to specifications</span>
                           </div>
                         )}
-                        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-brand shadow-sm backdrop-blur">
+                        <span className="absolute left-3 top-3 z-[3] rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-brand shadow-sm backdrop-blur">
                           {s.en}
                         </span>
-                        {photo && (
-                          <span className="absolute bottom-3 right-3 rounded-full bg-ink/70 px-2.5 py-1 text-[10px] font-medium tracking-wide text-white backdrop-blur">
-                            Corporate brochure image
-                          </span>
-                        )}
                       </div>
                       <div className="flex flex-1 flex-col p-5">
                         <span className="tag self-start !bg-brand-tint !text-brand">

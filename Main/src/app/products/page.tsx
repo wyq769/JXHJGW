@@ -28,7 +28,7 @@ export default function ProductsPage() {
           <p className="lead mt-5 max-w-3xl text-white/70">
             先看产品资料，再按参数选型。{categories.length} 大系列 {products.length} 款主力产品，口径覆盖 DN
             {Math.min(...products.filter((p) => p.dnRange[0] >= 16).map((p) => p.dnRange[0]))}–{Math.max(...products.map((p) => p.dnRange[1]))}。
-            已收录的企业画册资料图直接展示；未收录外观图的型号以结构示意呈现，并明确标注。所有在列产品均可查看口径、壁厚、压力等级（或环刚度）与规格参数，支持筛选并导出 CSV。
+            卡片默认以图形示意呈现：将鼠标移入图示区域，已收录的企业画册资料图会从右侧滑入展示；未收录外观图的型号保持结构示意并明确标注。所有在列产品均可查看口径、壁厚、压力等级（或环刚度）与规格参数，支持筛选并导出 CSV。
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             {categories.map((c) => (
@@ -63,7 +63,7 @@ export default function ProductsPage() {
               </div>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {list.map((p) => (
-                  <ProductCard key={p.slug} p={p} />
+                  <ProductCard key={p.slug} p={p} revealPhotoOnHover />
                 ))}
               </div>
             </div>
