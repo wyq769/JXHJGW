@@ -6,6 +6,7 @@ export const site = {
   domain: "https://www.huijiejx.com",
   phone: "18178925551",
   phoneDisplay: "181-7892-5551",
+  wecomQr: "", // 企业微信联系二维码：收到图片后填写 public 下的路径，例如 /images/wecom-qr.png
   contactName: "江总",
   address: "江西省九江市永修县云山经济开发区军山荣棋大道北侧6号",
   addressShort: "江西 · 九江 · 永修",
