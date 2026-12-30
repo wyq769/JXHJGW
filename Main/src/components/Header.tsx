@@ -53,11 +53,7 @@ export default function Header() {
       <div className="hidden bg-brand-dark text-white/80 md:block">
         <div className="container-x flex h-9 items-center justify-between gap-4 text-[12px]">
           <div className="flex min-w-0 items-center gap-6">
-            <span className="flex min-w-0 items-center gap-1.5">
-              <span className="shrink-0 text-white/50">{t.address}</span>
-              <span className="truncate">{isEn ? "North Side of Junshan Rongqi Ave., Yunshan EDZ, Yongxiu, Jiujiang, Jiangxi" : site.address}</span>
-            </span>
-            <span className="hidden shrink-0 items-center gap-1.5 xl:flex">
+            <span className="flex shrink-0 items-center gap-1.5">
               <span className="text-white/50">{t.hours}</span>
               {isEn ? "Mon–Sat 08:00–18:00 (GMT+8)" : site.hours}
             </span>
