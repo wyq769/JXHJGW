@@ -147,10 +147,6 @@ export default function Home() {
                   <span className="text-[11px] leading-[1.7] text-white/55">PE100 给水管 · SDR17 · PN1.0</span>
                   <Link href="/products/pe-water-pipe/" className="text-[12px] font-medium text-[#9ecbf0] hover:underline">查看规格表 →</Link>
                 </div>
-                <div aria-hidden className="absolute -bottom-20 -left-4 hidden rounded-xs border border-white/10 bg-[#0e4167] px-4 py-3 shadow-xl md:block">
-                  <p className="text-[10px] uppercase tracking-[0.16em] text-white/40">SELECTION FILE</p>
-                  <p className="num mt-1 text-[20px] font-semibold text-white">{products.length}<span className="ml-1 text-[12px] font-normal text-white/55">款在列产品</span></p>
-                </div>
               </div>
             </div>
           </div>
